@@ -1,4 +1,4 @@
-# Security Review: json-732f57859745cc080cb0cc4752941cafa486233364a7eb92b46dce0ae720a9ef
+# Security Review: json-f38fa9d0f498db2951382172beefcebc7eb8eb3fbcd7b65d4869f39760536b9f
 
 ## Scope
 
@@ -6,8 +6,8 @@ Imported findings; no security analysis was performed. Coverage is unknown. Sour
 
 - Scan mode: repository
 - Target kind: directory\_snapshot
-- Target ID: target\_sha256\_3f6959e6057efc35efba98e46bf17a6fb440f075e1bf1d5eccb227325e090da6
-- Snapshot digest: codex-security-snapshot/v1:sha256:ff00d9f2a39f2ab9f8f2888ce17241df2909178b11e450d33d4377de3d1c0647
+- Target ID: target\_sha256\_9cb2dbf74c9bf1b1bf85df6080cec8df458a256da65a1974524dad6afdf2bffb
+- Snapshot digest: codex-security-snapshot/v1:sha256:d771fa84fb69592e2af31ba86772c634fef463e6cbed898891197220cf7dc488
 - Included paths: .
 - Excluded paths: none
 
@@ -36,15 +36,15 @@ No explicit canonical threat-model summary was recorded.
 | --- | --- | --- | --- |
 | [SIM long-term keys (Ki/OPc) stored on the device](#finding-1) | critical | high | inline below |
 | [Static WPS AP PIN configured](#finding-2) | high | high | inline below |
-| [TKIP pairwise cipher allowed](#finding-3) | high | high | inline below |
-| [SMS remote control without sender allowlist](#finding-4) | high | high | inline below |
-| [Guest BSS bridged into the LAN bridge](#finding-5) | high | high | inline below |
-| [WPS enabled](#finding-6) | high | high | inline below |
-| [Open (unencrypted) BSS](#finding-7) | high | high | inline below |
+| [Open (unencrypted) BSS](#finding-3) | high | high | inline below |
+| [TKIP pairwise cipher allowed](#finding-4) | high | high | inline below |
+| [WPS enabled](#finding-5) | high | high | inline below |
+| [SMS remote control without sender allowlist](#finding-6) | high | high | inline below |
+| [Guest BSS bridged into the LAN bridge](#finding-7) | high | high | inline below |
 | [Short pre-shared key (\< 12 characters)](#finding-8) | medium | high | inline below |
-| [Protected Management Frames (802.11w) disabled](#finding-9) | medium | high | inline below |
-| [Plaintext APN password in configuration](#finding-10) | medium | high | inline below |
-| [Guest BSS without client isolation](#finding-11) | medium | high | inline below |
+| [Plaintext APN password in configuration](#finding-9) | medium | high | inline below |
+| [Guest BSS without client isolation](#finding-10) | medium | high | inline below |
+| [Protected Management Frames (802.11w) disabled](#finding-11) | medium | high | inline below |
 
 ### Confidence Scale
 
@@ -120,7 +120,7 @@ Remove Ki/OPc; they belong only in the USIM and the operator HSS/UDM.
 | Confidence rationale | Deterministic rule over the generated configuration. |
 | Category | wireless-authentication |
 | CWE | CWE-1392 |
-| Affected lines | lib/hostapd.js:29 |
+| Affected lines | lib/hostapd.js:27 |
 
 #### Summary
 
@@ -130,7 +130,7 @@ Static WPS AP PIN configured. Generated setting: ap\_pin=12345670.
 
 Static WPS AP PIN configured
 
-**Setting that produces the weakness** — `lib/hostapd.js:29`
+**Setting that produces the weakness** — `lib/hostapd.js:27`
 
 Generated configuration contains ap\_pin=12345670 (v1-default.conf:10).
 
@@ -148,7 +148,7 @@ Validation method: static-rule
 
 #### Dataflow
 
-The canonical finding records the affected path at lib/hostapd.js:29, but no expanded source-to-sink narrative was recorded.
+The canonical finding records the affected path at lib/hostapd.js:27, but no expanded source-to-sink narrative was recorded.
 
 #### Reachability
 
@@ -166,7 +166,7 @@ Remove ap\_pin; never ship a default PIN.
 
 <a id="finding-3"></a>
 
-### [3] TKIP pairwise cipher allowed
+### [3] Open (unencrypted) BSS
 
 | Field | Value |
 | --- | --- |
@@ -175,7 +175,62 @@ Remove ap\_pin; never ship a default PIN.
 | Confidence rationale | Deterministic rule over the generated configuration. |
 | Category | wireless-encryption |
 | CWE | CWE-327 |
-| Affected lines | lib/hostapd.js:6 |
+| Affected lines | lib/hostapd.js:39 |
+
+#### Summary
+
+Open (unencrypted) BSS. Generated setting: (missing).
+
+#### Root Cause
+
+Open (unencrypted) BSS
+
+**Setting that produces the weakness** — `lib/hostapd.js:39`
+
+Generated configuration contains (missing) (v1-default.conf:17).
+
+```
+...SECURITY_MODES[wifi.guest.security || 'open'].map(line => line.replace('{passphrase}', wifi.guest.passphrase || ''))
+```
+
+#### Validation
+
+Rule match; not exploited.
+
+Validation method: static-rule
+
+- **Status:** not\_validated
+
+#### Dataflow
+
+The canonical finding records the affected path at lib/hostapd.js:39, but no expanded source-to-sink narrative was recorded.
+
+#### Reachability
+
+Reachability was not recorded beyond the canonical finding summary and affected locations.
+
+#### Severity
+
+**High** — The scan assigned high severity; no separate canonical severity rationale was recorded.
+
+Additional runtime or deployment evidence could raise or lower this severity.
+
+#### Remediation
+
+Use WPA3-SAE (or WPA2/WPA3 transition); use OWE for open guest access.
+
+<a id="finding-4"></a>
+
+### [4] TKIP pairwise cipher allowed
+
+| Field | Value |
+| --- | --- |
+| Severity | high |
+| Confidence | high |
+| Confidence rationale | Deterministic rule over the generated configuration. |
+| Category | wireless-encryption |
+| CWE | CWE-327 |
+| Affected lines | lib/hostapd.js:4 |
 
 #### Summary
 
@@ -185,7 +240,7 @@ TKIP pairwise cipher allowed. Generated setting: wpa\_pairwise=TKIP.
 
 TKIP pairwise cipher allowed
 
-**Setting that produces the weakness** — `lib/hostapd.js:6`
+**Setting that produces the weakness** — `lib/hostapd.js:4`
 
 Generated configuration contains wpa\_pairwise=TKIP (v1-default.conf:14).
 
@@ -203,7 +258,7 @@ Validation method: static-rule
 
 #### Dataflow
 
-The canonical finding records the affected path at lib/hostapd.js:6, but no expanded source-to-sink narrative was recorded.
+The canonical finding records the affected path at lib/hostapd.js:4, but no expanded source-to-sink narrative was recorded.
 
 #### Reachability
 
@@ -219,9 +274,64 @@ Additional runtime or deployment evidence could raise or lower this severity.
 
 Set rsn\_pairwise=CCMP and remove wpa\_pairwise=TKIP.
 
-<a id="finding-4"></a>
+<a id="finding-5"></a>
 
-### [4] SMS remote control without sender allowlist
+### [5] WPS enabled
+
+| Field | Value |
+| --- | --- |
+| Severity | high |
+| Confidence | high |
+| Confidence rationale | Deterministic rule over the generated configuration. |
+| Category | wireless-authentication |
+| CWE | CWE-1392 |
+| Affected lines | lib/hostapd.js:25 |
+
+#### Summary
+
+WPS enabled. Generated setting: wps\_state=2.
+
+#### Root Cause
+
+WPS enabled
+
+**Setting that produces the weakness** — `lib/hostapd.js:25`
+
+Generated configuration contains wps\_state=2 (v1-default.conf:8).
+
+```
+'wps_state=2',
+```
+
+#### Validation
+
+Rule match; not exploited.
+
+Validation method: static-rule
+
+- **Status:** not\_validated
+
+#### Dataflow
+
+The canonical finding records the affected path at lib/hostapd.js:25, but no expanded source-to-sink narrative was recorded.
+
+#### Reachability
+
+Reachability was not recorded beyond the canonical finding summary and affected locations.
+
+#### Severity
+
+**High** — The scan assigned high severity; no separate canonical severity rationale was recorded.
+
+Additional runtime or deployment evidence could raise or lower this severity.
+
+#### Remediation
+
+Set wps\_state=0.
+
+<a id="finding-6"></a>
+
+### [6] SMS remote control without sender allowlist
 
 | Field | Value |
 | --- | --- |
@@ -274,9 +384,9 @@ Additional runtime or deployment evidence could raise or lower this severity.
 
 Disable SMS control or require an allowlist plus a 16+ character secret.
 
-<a id="finding-5"></a>
+<a id="finding-7"></a>
 
-### [5] Guest BSS bridged into the LAN bridge
+### [7] Guest BSS bridged into the LAN bridge
 
 | Field | Value |
 | --- | --- |
@@ -285,7 +395,7 @@ Disable SMS control or require an allowlist plus a 16+ character secret.
 | Confidence rationale | Deterministic rule over the generated configuration. |
 | Category | wireless-isolation |
 | CWE | CWE-923 |
-| Affected lines | lib/hostapd.js:40 |
+| Affected lines | lib/hostapd.js:38 |
 
 #### Summary
 
@@ -295,7 +405,7 @@ Guest BSS bridged into the LAN bridge. Generated setting: bridge=br-lan.
 
 Guest BSS bridged into the LAN bridge
 
-**Setting that produces the weakness** — `lib/hostapd.js:40`
+**Setting that produces the weakness** — `lib/hostapd.js:38`
 
 Generated configuration contains bridge=br-lan (v1-default.conf:20).
 
@@ -313,7 +423,7 @@ Validation method: static-rule
 
 #### Dataflow
 
-The canonical finding records the affected path at lib/hostapd.js:40, but no expanded source-to-sink narrative was recorded.
+The canonical finding records the affected path at lib/hostapd.js:38, but no expanded source-to-sink narrative was recorded.
 
 #### Reachability
 
@@ -328,116 +438,6 @@ Additional runtime or deployment evidence could raise or lower this severity.
 #### Remediation
 
 Put the guest BSS on its own bridge/VLAN with firewall rules.
-
-<a id="finding-6"></a>
-
-### [6] WPS enabled
-
-| Field | Value |
-| --- | --- |
-| Severity | high |
-| Confidence | high |
-| Confidence rationale | Deterministic rule over the generated configuration. |
-| Category | wireless-authentication |
-| CWE | CWE-1392 |
-| Affected lines | lib/hostapd.js:27 |
-
-#### Summary
-
-WPS enabled. Generated setting: wps\_state=2.
-
-#### Root Cause
-
-WPS enabled
-
-**Setting that produces the weakness** — `lib/hostapd.js:27`
-
-Generated configuration contains wps\_state=2 (v1-default.conf:8).
-
-```
-'wps_state=2',
-```
-
-#### Validation
-
-Rule match; not exploited.
-
-Validation method: static-rule
-
-- **Status:** not\_validated
-
-#### Dataflow
-
-The canonical finding records the affected path at lib/hostapd.js:27, but no expanded source-to-sink narrative was recorded.
-
-#### Reachability
-
-Reachability was not recorded beyond the canonical finding summary and affected locations.
-
-#### Severity
-
-**High** — The scan assigned high severity; no separate canonical severity rationale was recorded.
-
-Additional runtime or deployment evidence could raise or lower this severity.
-
-#### Remediation
-
-Set wps\_state=0.
-
-<a id="finding-7"></a>
-
-### [7] Open (unencrypted) BSS
-
-| Field | Value |
-| --- | --- |
-| Severity | high |
-| Confidence | high |
-| Confidence rationale | Deterministic rule over the generated configuration. |
-| Category | wireless-encryption |
-| CWE | CWE-327 |
-| Affected lines | lib/hostapd.js:41 |
-
-#### Summary
-
-Open (unencrypted) BSS. Generated setting: (missing).
-
-#### Root Cause
-
-Open (unencrypted) BSS
-
-**Setting that produces the weakness** — `lib/hostapd.js:41`
-
-Generated configuration contains (missing) (v1-default.conf:17).
-
-```
-...SECURITY_MODES[wifi.guest.security || 'open'].map(line => line.replace('{passphrase}', wifi.guest.passphrase || ''))
-```
-
-#### Validation
-
-Rule match; not exploited.
-
-Validation method: static-rule
-
-- **Status:** not\_validated
-
-#### Dataflow
-
-The canonical finding records the affected path at lib/hostapd.js:41, but no expanded source-to-sink narrative was recorded.
-
-#### Reachability
-
-Reachability was not recorded beyond the canonical finding summary and affected locations.
-
-#### Severity
-
-**High** — The scan assigned high severity; no separate canonical severity rationale was recorded.
-
-Additional runtime or deployment evidence could raise or lower this severity.
-
-#### Remediation
-
-Use WPA3-SAE (or WPA2/WPA3 transition); use OWE for open guest access.
 
 <a id="finding-8"></a>
 
@@ -496,62 +496,7 @@ Use a random passphrase of at least 12 characters.
 
 <a id="finding-9"></a>
 
-### [9] Protected Management Frames (802.11w) disabled
-
-| Field | Value |
-| --- | --- |
-| Severity | medium |
-| Confidence | high |
-| Confidence rationale | Deterministic rule over the generated configuration. |
-| Category | wireless-encryption |
-| CWE | CWE-327 |
-| Affected lines | lib/hostapd.js:26 |
-
-#### Summary
-
-Protected Management Frames (802.11w) disabled. Generated setting: ieee80211w=0.
-
-#### Root Cause
-
-Protected Management Frames (802.11w) disabled
-
-**Setting that produces the weakness** — `lib/hostapd.js:26`
-
-Generated configuration contains ieee80211w=0 (v1-default.conf:7).
-
-```
-'ieee80211w=0',
-```
-
-#### Validation
-
-Rule match; not exploited.
-
-Validation method: static-rule
-
-- **Status:** not\_validated
-
-#### Dataflow
-
-The canonical finding records the affected path at lib/hostapd.js:26, but no expanded source-to-sink narrative was recorded.
-
-#### Reachability
-
-Reachability was not recorded beyond the canonical finding summary and affected locations.
-
-#### Severity
-
-**Medium** — The scan assigned medium severity; no separate canonical severity rationale was recorded.
-
-Additional runtime or deployment evidence could raise or lower this severity.
-
-#### Remediation
-
-Set ieee80211w=1 for WPA2, ieee80211w=2 for WPA3-SAE.
-
-<a id="finding-10"></a>
-
-### [10] Plaintext APN password in configuration
+### [9] Plaintext APN password in configuration
 
 | Field | Value |
 | --- | --- |
@@ -604,9 +549,9 @@ Additional runtime or deployment evidence could raise or lower this severity.
 
 Store APN credentials encrypted or in a protected secret store.
 
-<a id="finding-11"></a>
+<a id="finding-10"></a>
 
-### [11] Guest BSS without client isolation
+### [10] Guest BSS without client isolation
 
 | Field | Value |
 | --- | --- |
@@ -615,7 +560,7 @@ Store APN credentials encrypted or in a protected secret store.
 | Confidence rationale | Deterministic rule over the generated configuration. |
 | Category | wireless-isolation |
 | CWE | CWE-923 |
-| Affected lines | lib/hostapd.js:39 |
+| Affected lines | lib/hostapd.js:37 |
 
 #### Summary
 
@@ -625,7 +570,7 @@ Guest BSS without client isolation. Generated setting: ap\_isolate=0.
 
 Guest BSS without client isolation
 
-**Setting that produces the weakness** — `lib/hostapd.js:39`
+**Setting that produces the weakness** — `lib/hostapd.js:37`
 
 Generated configuration contains ap\_isolate=0 (v1-default.conf:19).
 
@@ -643,7 +588,7 @@ Validation method: static-rule
 
 #### Dataflow
 
-The canonical finding records the affected path at lib/hostapd.js:39, but no expanded source-to-sink narrative was recorded.
+The canonical finding records the affected path at lib/hostapd.js:37, but no expanded source-to-sink narrative was recorded.
 
 #### Reachability
 
@@ -658,3 +603,58 @@ Additional runtime or deployment evidence could raise or lower this severity.
 #### Remediation
 
 Set ap\_isolate=1 on the guest BSS.
+
+<a id="finding-11"></a>
+
+### [11] Protected Management Frames (802.11w) disabled
+
+| Field | Value |
+| --- | --- |
+| Severity | medium |
+| Confidence | high |
+| Confidence rationale | Deterministic rule over the generated configuration. |
+| Category | wireless-encryption |
+| CWE | CWE-327 |
+| Affected lines | lib/hostapd.js:24 |
+
+#### Summary
+
+Protected Management Frames (802.11w) disabled. Generated setting: ieee80211w=0.
+
+#### Root Cause
+
+Protected Management Frames (802.11w) disabled
+
+**Setting that produces the weakness** — `lib/hostapd.js:24`
+
+Generated configuration contains ieee80211w=0 (v1-default.conf:7).
+
+```
+'ieee80211w=0',
+```
+
+#### Validation
+
+Rule match; not exploited.
+
+Validation method: static-rule
+
+- **Status:** not\_validated
+
+#### Dataflow
+
+The canonical finding records the affected path at lib/hostapd.js:24, but no expanded source-to-sink narrative was recorded.
+
+#### Reachability
+
+Reachability was not recorded beyond the canonical finding summary and affected locations.
+
+#### Severity
+
+**Medium** — The scan assigned medium severity; no separate canonical severity rationale was recorded.
+
+Additional runtime or deployment evidence could raise or lower this severity.
+
+#### Remediation
+
+Set ieee80211w=1 for WPA2, ieee80211w=2 for WPA3-SAE.

@@ -1,4 +1,3 @@
-// LTE uplink management: APN profile, SIM credentials and SMS remote control.
 import { exec } from 'node:child_process';
 import { loadSettings, saveSettings } from './store.js';
 import { log } from './log.js';

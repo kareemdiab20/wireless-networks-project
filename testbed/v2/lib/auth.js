@@ -1,8 +1,6 @@
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 
-// The administrator password hash is created on first boot by `node setup.js`
-// and stored as "salt:hash" (scrypt). There is no built-in default password.
 const CREDENTIAL_FILE = 'data/admin.cred';
 const SESSION_TTL_MS = 30 * 60 * 1000;
 

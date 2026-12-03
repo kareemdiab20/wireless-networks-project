@@ -1,9 +1,4 @@
 #!/usr/bin/env node
-// compare: before/after comparison of normalized security findings.
-// Usage: node compare.mjs before.json after.json [--md]
-// Each input is { findings: [{ id, title, severity?, category?, ... }] } as produced by wlint.mjs or normalize.mjs.
-// Findings are matched by their stable id. "resolved" means the id is absent from the after-scan;
-// it still needs manual confirmation, because scan coverage can change between runs.
 import fs from 'node:fs';
 
 const SEVERITY_ORDER = ['critical', 'high', 'medium', 'low', 'informational', 'unknown'];

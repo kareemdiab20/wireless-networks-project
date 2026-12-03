@@ -1,6 +1,3 @@
-// Regenerates every result in results/ from the two testbed versions. Run from the project root:
-//   node evaluation/evaluate.mjs
-// Steps: generate hostapd.conf (v1/v2/hostile) -> wlint -> Codex Security findings format -> compare -> runtime check.
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
@@ -47,7 +44,6 @@ node('evaluation/runtime-check.mjs', 'testbed/v1', 'testbed/v2');
 console.log('6) coverage against ground truth');
 const truth = JSON.parse(fs.readFileSync('evaluation/ground-truth.json', 'utf8')).items;
 const runtime = JSON.parse(fs.readFileSync('results/runtime-check.json', 'utf8'));
-// Which wlint rules evidence each seeded weakness (fixed mapping, documented in the article).
 const RULES_FOR = {
   G04: ['WL-CFG-01'], G05: ['WL-ENC-01', 'WL-ENC-02', 'WL-ENC-03'], G06: ['WL-PMF-01', 'WL-PMF-02'], G07: ['WL-WPS-01', 'WL-WPS-02'],
   G08: ['WL-ISO-01', 'WL-ISO-02'], G12: ['WL-CELL-01', 'WL-CELL-03'], G13: ['WL-CELL-02'], G14: ['WL-PSK-01', 'WL-PSK-02']

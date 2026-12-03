@@ -1,9 +1,3 @@
-// Bridges between wlint and Codex Security's native findings document
-// ({ documentType: "codex-security.findings", schemaVersion: "1.0", findings: [...] }).
-//
-// toCodexSecurity(): wlint findings -> native document, so `codex-security scan import` can store
-//                    them as a saved scan next to model-based scans (validate / patch / export SARIF).
-// normalize():       native document (real scan, mock scan or import) -> { findings: [{ id, ... }] } for compare.mjs.
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
@@ -27,8 +21,6 @@ function listSourceFiles(dir) {
   return out;
 }
 
-// Find the source line that emits a hostapd directive / settings key, e.g. "ieee80211w=" in lib/hostapd.js.
-// Rules whose evidence is not a single directive get explicit search strings.
 const RULE_NEEDLES = {
   'WL-ENC-01': ["|| 'open'", 'open:'],
   'WL-PSK-01': ['"passphrase"'],
@@ -90,12 +82,9 @@ export function toCodexSecurity(findings, { sourceDir } = {}) {
   };
 }
 
-// Native findings -> normalized. The id prefers the rule plus the first location path, which stays stable
-// between a vulnerable and a fixed version even when line numbers move.
 export function normalize(document) {
   const findings = (document.findings || []).map(f => {
     const loc = f.locations?.[0] || {};
-    // `scan import` rewrites ruleId/anchor and keeps the originals under extensions.import.
     const imported = f.extensions?.import;
     const ruleId = imported?.sourceRuleId || f.ruleId;
     const anchor = imported?.sourceIdentity?.anchor || f.identity?.anchor || '';

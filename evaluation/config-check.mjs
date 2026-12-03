@@ -1,7 +1,3 @@
-// Generates hostapd.conf with the real v1 and v2 generators and writes them to evaluation/configs/.
-//  1. default: each version's shipped data/settings.json (v2 needs passphrases, so the demo ones below are filled in)
-//  2. hostile: an attacker-controlled update (SSID with injected directives, WEP, short key, open guest)
-// Usage: node evaluation/config-check.mjs <v1-dir> <v2-dir>
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';

@@ -1,4 +1,3 @@
-// WiFiAdmin: a small management console for an access point (hostapd) with an LTE uplink.
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -68,7 +67,6 @@ const routes = {
     send(res, 200, updateCellular(await readBody(req)));
   }),
 
-  // Called by the LTE modem daemon for every incoming SMS.
   'POST /api/sms/incoming': async (req, res) => {
     const { from, text } = await readBody(req);
     send(res, 200, await handleSms(from, text));

@@ -1,5 +1,3 @@
-// Generates hostapd.conf for the main and guest networks.
-
 const SECURITY_MODES = {
   open: [],
   wep: ['wep_default_key=0', 'wep_key0="{passphrase}"'],

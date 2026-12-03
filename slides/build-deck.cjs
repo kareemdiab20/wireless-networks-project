@@ -1,12 +1,10 @@
-// Builds slides/Wireless-Security-Pack.pptx. Needs pptxgenjs:  NODE_PATH=<dir with node_modules> node slides/build-deck.cjs
-// REPO_URL (env) overrides the project repository link shown (and linked) on slides 1 and 12.
 const path = require('path');
 const fs = require('fs');
 const pptxgen = require('pptxgenjs');
 
 const ROOT = path.resolve(__dirname, '..');
 const REPO_LINK = process.env.REPO_URL || 'https://github.com/kareemdiab20/wireless-networks-project';
-const REPO_URL = REPO_LINK.replace(/^https?:\/\//, ''); // label shown on the slide
+const REPO_URL = REPO_LINK.replace(/^https?:\/\//, '');
 const repoRun = extra => ({ text: REPO_URL, options: { color: AMBER, hyperlink: { url: REPO_LINK, tooltip: 'Project repository on GitHub' }, ...extra } });
 const runtime = JSON.parse(fs.readFileSync(path.join(ROOT, 'results/runtime-check.json'), 'utf8'));
 const lintV1 = JSON.parse(fs.readFileSync(path.join(ROOT, 'results/wlint/v1.json'), 'utf8')).findings;
@@ -18,7 +16,7 @@ const NAVY = '12324A', TEAL = '0F8B8D', AMBER = 'E8A33D', RED = 'C8423B', INK = 
 const HEAD = 'Cambria', BODY = 'Calibri';
 
 const pres = new pptxgen();
-pres.layout = 'LAYOUT_WIDE'; // 13.33 x 7.5 in
+pres.layout = 'LAYOUT_WIDE';
 pres.author = 'Kareem Diab';
 pres.title = 'Wireless Security Pack for Codex Security';
 pres.theme = { headFontFace: HEAD, bodyFontFace: BODY };
@@ -45,13 +43,11 @@ function badge(s, x, y, label, color) {
   s.addShape(pres.shapes.OVAL, { x, y, w: 0.55, h: 0.55, fill: { color }, line: { color } });
   s.addText(label, { x, y, w: 0.55, h: 0.55, align: 'center', valign: 'middle', fontFace: BODY, fontSize: 14, bold: true, color: WHITE, margin: 0, isTextBox: true });
 }
-// Lines need non-negative width/height; direction is set with flipH / flipV.
 const arrow = (s, x1, y1, x2, y2) => s.addShape(pres.shapes.LINE, {
   x: Math.min(x1, x2), y: Math.min(y1, y2), w: Math.abs(x2 - x1), h: Math.abs(y2 - y1),
   flipH: x2 < x1, flipV: y2 < y1, line: { color: MUTED, width: 1.5, endArrowType: 'triangle' }
 });
 
-// 1. Title
 {
   const s = pres.addSlide();
   s.background = { color: NAVY };
@@ -66,7 +62,6 @@ const arrow = (s, x1, y1, x2, y2) => s.addShape(pres.shapes.LINE, {
   s.addNotes('مرحبا، مشروعي عن Codex Security، وهي أداة من OpenAI بتراجع الكود وبتلاقي فيه ثغرات أمنية باستخدام الذكاء الاصطناعي. الدكتور طلب مني أربطها بأمن الشبكات اللاسلكية: الواي فاي والشبكات الخلوية. فعملت إضافة اسمها Wireless Security Pack بتعلّم الأداة على ثغرات الشبكات اللاسلكية، وجربتها على تطبيق إدارة access point كتبته للتجربة. رابط GitHub تحت.');
 }
 
-// 2. Problem
 {
   const s = content('The problem', 'Most wireless attacks use a setting, not a broken cipher');
   const items = [
@@ -90,7 +85,6 @@ const arrow = (s, x1, y1, x2, y2) => s.addShape(pres.shapes.LINE, {
   s.addNotes('أغلب الهجمات على الواي فاي ما بتكسر التشفير نفسه، بتستغل إعداد غلط: WEP أو TKIP، أو إن الـ PMF مطفي فأي حدا قريب بقدر يفصل المستخدمين، أو WPS بـ PIN ثابت. وبالخلوي: مفتاح الشريحة Ki محفوظ عالجهاز أو أوامر SMS بتشتغل من أي رقم. الفكرة المهمة: هاي الإعدادات ما بنكتبها بإيدنا، برنامج الإدارة هو اللي بكتبها، فلو فيه غلطة بتنتقل لكل الشبكة.');
 }
 
-// 3. Original project
 {
   const s = content('The original project', 'Codex Security: an AI reviewer for source code');
   const steps = [['1', 'Threat model', 'reads the repo, maps entry points and assets'], ['2', 'Discover', 'searches for candidate vulnerabilities'], ['3', 'Validate', 'checks each finding against the code'], ['4', 'Patch', 'proposes and verifies a fix'], ['5', 'Report', 'findings.json, Markdown, SARIF']];
@@ -110,7 +104,6 @@ const arrow = (s, x1, y1, x2, y2) => s.addShape(pres.shapes.LINE, {
   s.addNotes('المشروع الأصلي Codex Security. بشتغل بخمس مراحل: ببني threat model للمشروع، بدوّر على ثغرات، بتحقق منها، بقترح patch، وبطلع تقرير. بنزل كـ npm package وبشتغل من التيرمنال. النقطة المهمة إنه أداة عامة: ما عندها معرفة خاصة بإعدادات الراديو مثل WPA3 أو 802.11w أو WPS أو مفاتيح الشريحة. هون بتيجي إضافتي.');
 }
 
-// 4. Contribution architecture
 {
   const s = content('My contribution', 'The Wireless Security Pack plugs into Codex Security');
   const box = (x, y, w, h, t, sub, color) => {
@@ -137,7 +130,6 @@ const arrow = (s, x1, y1, x2, y2) => s.addShape(pres.shapes.LINE, {
   s.addNotes('هاي الإضافة تبعتي، الأشياء الخضرا هي اللي أنا عملتها. أولًا: Wireless pack، وهو ملف تعليمات وقاعدة معرفة بنضيفهم لـ Codex Security من خلال ملف الإعدادات الرسمي تبعه. ثانيًا: أداة wlint، بتفحص ملف hostapd.conf اللي بطلعه البرنامج بقواعد ثابتة بدون ذكاء اصطناعي. ثالثًا: جسر بحوّل نتائج wlint لنفس الصيغة الأصلية تبعت Codex Security، فبنقدر نستوردها جواته. ما عدّلت كود الأداة نفسها، استخدمت نقاط التوسعة الرسمية فيها، وهيك الإضافة بتضل شغالة لما الأداة تتحدث.');
 }
 
-// 5. Pack knowledge
 {
   const s = content('Wireless knowledge added', 'Ten wireless review rules for the AI scanner');
   const rules = [
@@ -158,7 +150,6 @@ const arrow = (s, x1, y1, x2, y2) => s.addShape(pres.shapes.LINE, {
   s.addNotes('هاي القواعد العشر اللي ضفتها كتعليمات للذكاء الاصطناعي: التشفير، حماية إطارات الإدارة 802.11w، WPS، طول كلمة السر، عزل شبكة الضيوف، حقن الإعدادات، خصوصية الأجهزة المتصلة، مفاتيح الشريحة، التحكم بالـ SMS، وأمان لوحة الإدارة. البرتقالي هو الجزء الخلوي. وطلبت من النموذج يوضح لكل ثغرة مين بقدر يستغلها ومن أي مسافة وشو الحل حسب المعايير.');
 }
 
-// 6. wlint + injection
 {
   const s = content('wlint', 'A rule checker for the generated hostapd.conf');
   card(s, 0.6, 1.85, 5.7, 4.6);
@@ -167,7 +158,7 @@ const arrow = (s, x1, y1, x2, y2) => s.addShape(pres.shapes.LINE, {
     { text: 'Splits hostapd.conf into BSS blocks (main + each guest bss=)', options: { bullet: true, breakLine: true } },
     { text: '16 rules: ENC 4, PMF 2, WPS 2, PSK 2, ISO 2, CFG 1, CELL 3', options: { bullet: true, breakLine: true } },
     { text: 'Stable ID = rule + BSS + directive, so v1 and v2 match', options: { bullet: true, breakLine: true } },
-    { text: 'Traces each setting back to the code line that wrote it (e.g. lib/hostapd.js:26)', options: { bullet: true, breakLine: true } },
+    { text: 'Suggests a likely source line for each setting (first text match, e.g. lib/hostapd.js:24), to be reviewed', options: { bullet: true, breakLine: true } },
     { text: 'Output: table, JSON, or native Codex Security findings', options: { bullet: true } }
   ], { x: 0.9, y: 2.05, w: 5.15, h: 4.2, fontFace: BODY, fontSize: 15, color: MUTED, margin: 0, paraSpaceAfter: 8, valign: 'top', isTextBox: true });
   s.addText('Config injection caught by CFG-01', { x: 6.75, y: 1.85, w: 6, h: 0.4, fontFace: HEAD, fontSize: 18, bold: true, color: INK, margin: 0, isTextBox: true });
@@ -184,10 +175,9 @@ const arrow = (s, x1, y1, x2, y2) => s.addShape(pres.shapes.LINE, {
     { text: 'wps_state=2      ← CFG-01: repeated', options: { color: 'F28B82' } }
   ], { x: 6.95, y: 3.8, w: 5.6, h: 1.65, fontFace: 'Courier New', fontSize: 13, margin: 0, valign: 'middle', isTextBox: true });
   s.addText('v2 rejects the same request: "SSID must be 1-32 printable characters" (HTTP 400).', { x: 6.75, y: 5.7, w: 5.95, h: 0.7, fontFace: BODY, fontSize: 14, bold: true, color: TEAL, margin: 0, isTextBox: true });
-  s.addNotes('wlint بتقرأ ملف hostapd.conf وبتقسمه لكل شبكة لحال (الأساسية وشبكة الضيوف)، وفيها 16 قاعدة. كل نتيجة إلها معرّف ثابت فبنقدر نقارن النسخة القديمة بالجديدة، وبتربط كل إعداد بسطر الكود اللي كتبه. على اليمين مثال حقيقي من التجربة: المهاجم بحط اسم شبكة فيه سطر جديد، فبصير يضيف إعدادات من عنده مثل تشغيل WPS. hostapd بقرأ كل سطر كإعداد، فقاعدة CFG-01 بتلاقي الإعداد مكرر. النسخة المصلحة بترفض الطلب.');
+  s.addNotes('wlint بتقرأ ملف hostapd.conf وبتقسمه لكل شبكة لحال (الأساسية وشبكة الضيوف)، وفيها 16 قاعدة. كل نتيجة إلها معرّف ثابت فبنقدر نقارن النسخة القديمة بالجديدة، وبتقترح سطر محتمل بالكود كتب الإعداد (أول سطر فيه نفس النص)، وهاد مكان محتمل لازم يتراجع، مش إثبات. على اليمين مثال حقيقي من التجربة: المهاجم بحط اسم شبكة فيه سطر جديد، فبصير يضيف إعدادات من عنده مثل تشغيل WPS. hostapd بقرأ كل سطر كإعداد، فقاعدة CFG-01 بتلاقي الإعداد مكرر. النسخة المصلحة بترفض الطلب.');
 }
 
-// 7. Testbed
 {
   const s = content('Testbed', 'WiFiAdmin: a test app with 14 known weaknesses');
   s.addText([
@@ -206,9 +196,8 @@ const arrow = (s, x1, y1, x2, y2) => s.addShape(pres.shapes.LINE, {
   s.addNotes('عشان أقيس الأداة كتبت تطبيق تجريبي اسمه WiFiAdmin: بدير access point فيه شبكة رئيسية وشبكة ضيوف عن طريق hostapd، وكمان اتصال LTE. النسخة الأولى فيها 14 ثغرة معروفة، 10 منها لاسلكية (الأخضر). والنسخة الثانية مصلحة. حطيت قائمة الثغرات برا الفولدر اللي بنفحصه عشان الأداة ما تشوفها وتغش منها.');
 }
 
-// 8. wlint results chart
 {
-  const s = content('Result 1', 'wlint: 11 findings on v1, 0 after the fix');
+  const s = content('Result 1 · rule checker only', 'wlint: 11 alerts on v1, none on v2');
   s.addChart(pres.charts.BAR, [
     { name: 'v1 (vulnerable)', labels: ['critical', 'high', 'medium'], values: ['critical', 'high', 'medium'].map(v => count(lintV1, v)) },
     { name: 'v2 (fixed)', labels: ['critical', 'high', 'medium'], values: ['critical', 'high', 'medium'].map(v => count(lintV2, v)) }
@@ -219,19 +208,18 @@ const arrow = (s, x1, y1, x2, y2) => s.addShape(pres.shapes.LINE, {
     catAxisLabelColor: INK, catAxisLabelFontSize: 13, catAxisLabelFontFace: BODY,
     valAxisLabelColor: MUTED, valAxisLabelFontSize: 11, valAxisMaxVal: 8, valAxisMajorUnit: 2,
     valGridLine: { color: 'DDE3E8', size: 0.5 }, catGridLine: { style: 'none' },
-    showTitle: true, title: 'wlint findings by severity', titleFontSize: 14, titleColor: INK, titleFontFace: BODY
+    showTitle: true, title: 'wlint alerts by severity', titleFontSize: 14, titleColor: INK, titleFontFace: BODY
   });
   const stat = (y, big, label, color) => {
     s.addText(big, { x: 8.6, y, w: 4.1, h: 0.9, fontFace: HEAD, fontSize: 54, bold: true, color, margin: 0, isTextBox: true });
     s.addText(label, { x: 8.6, y: y + 0.9, w: 4.1, h: 0.5, fontFace: BODY, fontSize: 14, color: MUTED, margin: 0, isTextBox: true });
   };
-  stat(1.85, '11 → 0', 'findings on the shipped settings, v1 → v2', INK);
-  stat(3.45, '8 / 14', 'seeded weaknesses covered (all config-level)', TEAL);
-  stat(5.05, '0', 'code-level weaknesses found by wlint, as expected', AMBER);
-  s.addNotes('أول نتيجة: wlint طلعت 11 مشكلة على النسخة الأولى (وحدة critical، و6 high، و4 medium) وصفر على النسخة المصلحة. غطّت 8 من الـ 14 ثغرة، وهي كل الثغرات اللي على مستوى الإعدادات. ما لقت ولا ثغرة على مستوى الكود مثل كلمة السر الافتراضية أو path traversal، وهذا متوقع لأنها بتفحص الملف الناتج مش الكود. هون بيجي دور الذكاء الاصطناعي.');
+  stat(1.85, '11', 'alerts on v1 (one weakness can raise several)', INK);
+  stat(3.45, '8 / 14', 'seeded weaknesses covered by those alerts', TEAL);
+  stat(5.05, '0', 'alerts on v2 from the same 16 rules (not proof v2 is fully secure)', AMBER);
+  s.addNotes('أول نتيجة، وهي من wlint بس مش من الذكاء الاصطناعي: wlint طلعت 11 تنبيه على النسخة الأولى (وحدة critical، و6 high، و4 medium). الـ 11 هم عدد التنبيهات، وهم بغطوا 8 حالات من الـ 14، لأنه في ثغرة بتطلع أكثر من تنبيه، مثل WPS شغال والـ PIN ثابت. على النسخة المصلحة نفس الـ 16 قاعدة ما طلعت ولا تنبيه، وهاد معناه إن هاي القواعد ما لقت إشي، مش إن النسخة آمنة مية بالمية. ثغرات الكود مثل كلمة السر الافتراضية ما بتشوفها wlint لأنها بتفحص ملف الإعدادات مش الكود.');
 }
 
-// 9. Runtime table
 {
   const s = content('Result 2', 'Runtime check: same requests to v1 and v2');
   const header = ['ID', 'Request sent', 'v1', 'v2'].map(t => ({ text: t, options: { bold: true, color: WHITE, fill: { color: NAVY } } }));
@@ -249,16 +237,15 @@ const arrow = (s, x1, y1, x2, y2) => s.addShape(pres.shapes.LINE, {
   s.addNotes('ثاني نتيجة: شغلت النسختين فعليًا على جهازي وبعثت نفس الطلبات للثنتين. كل الهجمات العشرة نجحت على النسخة الأولى وانحظرت على الثانية: مثلًا admin/admin بدخل على v1 وما بدخل على v2، وطلب ../data/settings.json رجّع ملف الإعدادات كامل مع مفتاح الشريحة، ورسالة SMS من رقم غريب نفذت أمر. ما بعثت أوامر حقن حقيقية للشل لأسباب أمان، فحصت هاي الثغرة بـ unit test.');
 }
 
-// 10. Integration + refusal
 {
-  const s = content('Integration with Codex Security', 'wlint findings live inside Codex Security');
+  const s = content('Integration with Codex Security', 'wlint alerts imported into Codex Security');
   card(s, 0.6, 1.85, 5.95, 3.9);
   s.addText([
     { text: 'What worked', options: { bold: true, fontSize: 19, color: TEAL, breakLine: true } },
     { text: 'Codex Security accepted the pack config (dry run: instructions + knowledge base loaded)', options: { bullet: true, breakLine: true } },
-    { text: 'scan import: all 11 wlint findings passed its schema and were saved as a scan', options: { bullet: true, breakLine: true } },
+    { text: 'scan import (a built-in feature): my bridge prepared the 11 wlint alerts; all passed its schema', options: { bullet: true, breakLine: true } },
     { text: 'export: SARIF and report produced by Codex Security itself', options: { bullet: true, breakLine: true } },
-    { text: 'Imported IDs normalize back to the original ones, so AI and wlint findings compare with one tool', options: { bullet: true } }
+    { text: 'Imported IDs map back to the originals, so future AI findings and wlint alerts can be compared', options: { bullet: true } }
   ], { x: 0.9, y: 2.05, w: 5.4, h: 4.3, fontFace: BODY, fontSize: 15, color: INK, margin: 0, paraSpaceAfter: 8, valign: 'top', isTextBox: true });
   card(s, 6.75, 1.85, 5.95, 3.9, 'FBEDEC');
   s.addText([
@@ -275,7 +262,6 @@ const arrow = (s, x1, y1, x2, y2) => s.addShape(pres.shapes.LINE, {
   s.addNotes('الربط مع Codex Security: الأداة قبلت ملف الإعدادات تبع الـ pack، واستوردت كل نتائج wlint كـ scan جواتها، وطلّعت منها تقرير SARIF. بالمقابل، لما شغلت الفحص بالذكاء الاصطناعي، OpenAI وقفته بفلتر الأمان السيبراني، حتى على النسخة المصلحة، يعني المشكلة بالحساب مش بالكود. هذا بحتاج صلاحية Trusted Access من OpenAI، وما حاولت ألتف على الفلتر. الأوامر جاهزة بالمستودع لما توصل الصلاحية. وهاي كمان نتيجة: أدوات الذكاء الاصطناعي ممكن ترفض شغل دفاعي، فوجود أداة ثابتة مثل wlint مهم.');
 }
 
-// 11. Discussion
 {
   const s = content('Discussion', 'Two layers that cover different weaknesses');
   const col = (x, title, color, items) => {
@@ -283,15 +269,14 @@ const arrow = (s, x1, y1, x2, y2) => s.addShape(pres.shapes.LINE, {
     s.addText(title, { x: x + 0.3, y: 2.0, w: 3.3, h: 0.5, fontFace: HEAD, fontSize: 19, bold: true, color, margin: 0, isTextBox: true });
     s.addText(items.map((t, i) => ({ text: t, options: { bullet: true, breakLine: i < items.length - 1 } })), { x: x + 0.3, y: 2.6, w: 3.35, h: 2.7, fontFace: BODY, fontSize: 15, color: INK, margin: 0, paraSpaceAfter: 6, valign: 'top', isTextBox: true });
   };
-  col(0.6, 'wlint (rules)', TEAL, ['Reads the generated file', 'Always gives the same answer', 'Found all config-level weaknesses', 'Cannot see code bugs']);
+  col(0.6, 'wlint (rules)', TEAL, ['Reads the generated file', 'Always gives the same answer', 'Covered all seeded config-level cases', 'Cannot see code bugs']);
   col(4.72, 'AI scan + pack', NAVY, ['Reads the code that writes the file', 'Can find logic bugs: auth, injection', 'Pack adds wireless context', 'Needs model access (not measured yet)']);
   col(8.84, 'Limitations', AMBER, ['Small testbed written for the study', 'Weaknesses known in advance', 'No radio hardware: PMF/WPS checked in the file', 'hostapd only, no OpenWrt UCI yet']);
   card(s, 0.6, 5.15, 12.1, 0.95, NAVY);
   s.addText('Lesson: use the AI reviewer for code, and keep a deterministic layer for radio settings, also as a fallback when the AI refuses.', { x: 0.9, y: 5.15, w: 11.5, h: 0.95, fontFace: BODY, fontSize: 16, bold: true, color: WHITE, valign: 'middle', margin: 0, isTextBox: true });
-  s.addNotes('النقاش: الطبقتين بغطوا أشياء مختلفة. wlint بتقرأ الملف الناتج وبتعطي نفس الجواب كل مرة، وغطت كل ثغرات الإعدادات بس ما بتشوف أخطاء الكود. الذكاء الاصطناعي مع الـ pack بقرأ الكود نفسه وبلاقي أخطاء المنطق. القيود: التطبيق صغير وأنا كاتبه، الثغرات معروفة مسبقًا، وما استخدمت أجهزة راديو حقيقية فـ PMF وWPS فحصتهم بالملف مش عالهوا.');
+  s.addNotes('النقاش: الطبقتين بغطوا أشياء مختلفة. wlint بتقرأ الملف الناتج وبتعطي نفس الجواب كل مرة، وغطت كل ثغرات الإعدادات بس ما بتشوف أخطاء الكود. الذكاء الاصطناعي مع الـ pack بقرأ الكود نفسه وممكن يلاقي أخطاء المنطق، بس هاد ما انقاس لأنه الفحص انرفض، فما بقدر أحكي إن الـ pack حسّن دقته. القيود: التطبيق صغير وأنا كاتبه، الثغرات معروفة مسبقًا، وما استخدمت أجهزة راديو حقيقية فـ PMF وWPS فحصتهم بالملف مش عالهوا.');
 }
 
-// 12. Conclusion
 {
   const s = pres.addSlide();
   s.background = { color: NAVY };
@@ -299,8 +284,8 @@ const arrow = (s, x1, y1, x2, y2) => s.addShape(pres.shapes.LINE, {
   s.addText('Codex Security, extended for Wi-Fi and LTE', { x: 0.8, y: 1.15, w: 11.7, h: 0.9, fontFace: HEAD, fontSize: 36, bold: true, color: WHITE, margin: 0, isTextBox: true });
   const items = [
     ['Built', 'Wireless pack (10 rules + knowledge base), wlint (16 rules), import bridge, testbed v1/v2, 8 unit tests'],
-    ['Showed', '11 → 0 wlint findings; 10/10 runtime attacks blocked after the fix; findings imported into Codex Security'],
-    ['Next', 'Run the AI scans with and without the pack once access is granted; test OpenWrt LuCI and Magma; over-the-air checks']
+    ['Showed', 'wlint: 11 alerts on v1 (8/14 cases), none on v2; 10/10 runtime attacks blocked; alerts imported into Codex Security'],
+    ['Not shown', 'That the pack improves the AI scanner: the AI scans were refused, so this is the next step once access is granted']
   ];
   items.forEach(([h, d], i) => {
     const y = 2.4 + i * 1.15;
@@ -312,7 +297,7 @@ const arrow = (s, x1, y1, x2, y2) => s.addShape(pres.shapes.LINE, {
     { text: 'Code, testbed, results, article: ', options: { color: 'C9D6E0' } }, repoRun({ bold: true, breakLine: true }),
     { text: 'Tools: Node.js, @openai/codex-security 0.12.1, hostapd format, LaTeX (IEEEtran, TikZ), PowerPoint', options: { color: 'C9D6E0' } }
   ], { x: 0.8, y: 6.0, w: 11.7, h: 0.85, fontFace: BODY, fontSize: 14, margin: 0, isTextBox: true });
-  s.addNotes('الخلاصة: عملت Wireless pack وأداة wlint وجسر الاستيراد وتطبيق تجريبي بنسختين و8 اختبارات. النتائج: 11 مشكلة صاروا صفر، و10 هجمات انحظروا بعد الإصلاح، والنتائج انضافت جوا Codex Security. الخطوة الجاية: أشغل فحص الذكاء الاصطناعي مع الـ pack وبدونه لما تيجي الصلاحية، وأجرب على مشاريع حقيقية مثل OpenWrt وMagma. الكود والمقال كلهم على GitHub. شكرًا.');
+  s.addNotes('الخلاصة: عملت Wireless pack وأداة wlint وجسر الاستيراد وتطبيق تجريبي بنسختين و8 اختبارات. النتائج من wlint والاختبار الفعلي: 11 تنبيه على النسخة الأولى بغطوا 8 حالات، وصفر على المصلحة، و10 هجمات انحظروا بعد الإصلاح، والتنبيهات انستوردت جوا Codex Security. اللي ما أثبتته: إن الـ pack بحسّن دقة الذكاء الاصطناعي، لأنه الفحص انرفض. هاي الخطوة الجاية لما تيجي الصلاحية، وبعدها مشاريع حقيقية مثل OpenWrt وMagma. الكود والمقال كلهم على GitHub. شكرًا.');
 }
 
 const out = path.join(__dirname, 'Wireless-Security-Pack.pptx');

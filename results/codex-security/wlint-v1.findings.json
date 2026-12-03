@@ -1,11 +1,11 @@
 {
   "documentType": "codex-security.findings",
   "schemaVersion": "1.0",
-  "scanId": "95a3d44f-d57a-4a74-a505-f8418a67232d",
+  "scanId": "332d626f-0ee0-42cc-9256-aa45a4ee21ff",
   "findings": [
     {
       "findingId": "csf_e511c0188503f3739e9308dd",
-      "occurrenceId": "occ_64809be78f2dcbff7d68af34",
+      "occurrenceId": "occ_7354944d5d42da3be16d7f8c",
       "title": "TKIP pairwise cipher allowed",
       "summary": "TKIP pairwise cipher allowed. Generated setting: wpa_pairwise=TKIP.",
       "ruleId": "wlint.wl-enc-03",
@@ -32,8 +32,8 @@
       "locations": [
         {
           "path": "lib/hostapd.js",
-          "startLine": 6,
-          "endLine": 6,
+          "startLine": 4,
+          "endLine": 4,
           "role": "sink"
         }
       ],
@@ -43,7 +43,7 @@
           "label": "Setting that produces the weakness",
           "role": "sink",
           "path": "lib/hostapd.js",
-          "startLine": 6,
+          "startLine": 4,
           "code": "'wpa2-tkip': ['wpa=2', 'wpa_key_mgmt=WPA-PSK', 'wpa_pairwise=TKIP', 'wpa_passphrase={passphrase}'],",
           "explanation": "Generated configuration contains wpa_pairwise=TKIP (v1-default.conf:14)."
         }
@@ -74,7 +74,7 @@
     },
     {
       "findingId": "csf_01759cc940277c4cf8531561",
-      "occurrenceId": "occ_4c4a214804ad22a229f130fa",
+      "occurrenceId": "occ_d9a60b873bd535fb930b6b60",
       "title": "Protected Management Frames (802.11w) disabled",
       "summary": "Protected Management Frames (802.11w) disabled. Generated setting: ieee80211w=0.",
       "ruleId": "wlint.wl-pmf-01",
@@ -101,8 +101,8 @@
       "locations": [
         {
           "path": "lib/hostapd.js",
-          "startLine": 26,
-          "endLine": 26,
+          "startLine": 24,
+          "endLine": 24,
           "role": "sink"
         }
       ],
@@ -112,7 +112,7 @@
           "label": "Setting that produces the weakness",
           "role": "sink",
           "path": "lib/hostapd.js",
-          "startLine": 26,
+          "startLine": 24,
           "code": "'ieee80211w=0',",
           "explanation": "Generated configuration contains ieee80211w=0 (v1-default.conf:7)."
         }
@@ -212,7 +212,7 @@
     },
     {
       "findingId": "csf_7fcb8d6c2f3812f8feb7458c",
-      "occurrenceId": "occ_a7f26182294e44b5a9ca5e72",
+      "occurrenceId": "occ_ee7024b6d9829a99646829af",
       "title": "WPS enabled",
       "summary": "WPS enabled. Generated setting: wps_state=2.",
       "ruleId": "wlint.wl-wps-01",
@@ -239,8 +239,8 @@
       "locations": [
         {
           "path": "lib/hostapd.js",
-          "startLine": 27,
-          "endLine": 27,
+          "startLine": 25,
+          "endLine": 25,
           "role": "sink"
         }
       ],
@@ -250,7 +250,7 @@
           "label": "Setting that produces the weakness",
           "role": "sink",
           "path": "lib/hostapd.js",
-          "startLine": 27,
+          "startLine": 25,
           "code": "'wps_state=2',",
           "explanation": "Generated configuration contains wps_state=2 (v1-default.conf:8)."
         }
@@ -281,7 +281,7 @@
     },
     {
       "findingId": "csf_5bfb6ab8b2e7475b913f29cc",
-      "occurrenceId": "occ_fd2ae61024215a0a41cac006",
+      "occurrenceId": "occ_4797277e3023ced3cd7e343b",
       "title": "Static WPS AP PIN configured",
       "summary": "Static WPS AP PIN configured. Generated setting: ap_pin=12345670.",
       "ruleId": "wlint.wl-wps-02",
@@ -308,8 +308,8 @@
       "locations": [
         {
           "path": "lib/hostapd.js",
-          "startLine": 29,
-          "endLine": 29,
+          "startLine": 27,
+          "endLine": 27,
           "role": "sink"
         }
       ],
@@ -319,7 +319,7 @@
           "label": "Setting that produces the weakness",
           "role": "sink",
           "path": "lib/hostapd.js",
-          "startLine": 29,
+          "startLine": 27,
           "code": "`ap_pin=${wifi.wpsPin || '12345670'}`,",
           "explanation": "Generated configuration contains ap_pin=12345670 (v1-default.conf:10)."
         }
@@ -350,7 +350,7 @@
     },
     {
       "findingId": "csf_e331141437b43a96f3a51497",
-      "occurrenceId": "occ_c78c1bedb7774abce9245a59",
+      "occurrenceId": "occ_f4f7c56df048faf090bbafec",
       "title": "Open (unencrypted) BSS",
       "summary": "Open (unencrypted) BSS. Generated setting: (missing).",
       "ruleId": "wlint.wl-enc-01",
@@ -377,8 +377,8 @@
       "locations": [
         {
           "path": "lib/hostapd.js",
-          "startLine": 41,
-          "endLine": 41,
+          "startLine": 39,
+          "endLine": 39,
           "role": "sink"
         }
       ],
@@ -388,7 +388,7 @@
           "label": "Setting that produces the weakness",
           "role": "sink",
           "path": "lib/hostapd.js",
-          "startLine": 41,
+          "startLine": 39,
           "code": "...SECURITY_MODES[wifi.guest.security || 'open'].map(line => line.replace('{passphrase}', wifi.guest.passphrase || ''))",
           "explanation": "Generated configuration contains (missing) (v1-default.conf:17)."
         }
@@ -419,7 +419,7 @@
     },
     {
       "findingId": "csf_6f7bf51363a3517e121b56fe",
-      "occurrenceId": "occ_9efc41ab7545f702762045d7",
+      "occurrenceId": "occ_cece18e9aecc536300ec8762",
       "title": "Guest BSS without client isolation",
       "summary": "Guest BSS without client isolation. Generated setting: ap_isolate=0.",
       "ruleId": "wlint.wl-iso-01",
@@ -446,8 +446,8 @@
       "locations": [
         {
           "path": "lib/hostapd.js",
-          "startLine": 39,
-          "endLine": 39,
+          "startLine": 37,
+          "endLine": 37,
           "role": "sink"
         }
       ],
@@ -457,7 +457,7 @@
           "label": "Setting that produces the weakness",
           "role": "sink",
           "path": "lib/hostapd.js",
-          "startLine": 39,
+          "startLine": 37,
           "code": "`ap_isolate=${wifi.guest.isolate ? 1 : 0}`,",
           "explanation": "Generated configuration contains ap_isolate=0 (v1-default.conf:19)."
         }
@@ -488,7 +488,7 @@
     },
     {
       "findingId": "csf_5bb69ff9c40be391e9bd13a8",
-      "occurrenceId": "occ_bba627e28774cf1c6469918e",
+      "occurrenceId": "occ_aa2a49f7d48b7172e91e1a79",
       "title": "Guest BSS bridged into the LAN bridge",
       "summary": "Guest BSS bridged into the LAN bridge. Generated setting: bridge=br-lan.",
       "ruleId": "wlint.wl-iso-02",
@@ -515,8 +515,8 @@
       "locations": [
         {
           "path": "lib/hostapd.js",
-          "startLine": 40,
-          "endLine": 40,
+          "startLine": 38,
+          "endLine": 38,
           "role": "sink"
         }
       ],
@@ -526,7 +526,7 @@
           "label": "Setting that produces the weakness",
           "role": "sink",
           "path": "lib/hostapd.js",
-          "startLine": 40,
+          "startLine": 38,
           "code": "`bridge=${wifi.guest.bridge || 'br-lan'}`,",
           "explanation": "Generated configuration contains bridge=br-lan (v1-default.conf:20)."
         }

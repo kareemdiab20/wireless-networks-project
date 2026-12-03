@@ -1,6 +1,3 @@
-// G03 is checked without executing anything: v2 must refuse a malicious interface name before
-// any process is started. Run: node --test evaluation/apply-check.test.mjs (from the project root,
-// with the fixed app in testbed/v2 or WIFIADMIN_V2 pointing to it).
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import path from 'node:path';

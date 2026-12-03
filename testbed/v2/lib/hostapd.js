@@ -1,6 +1,3 @@
-// Generates hostapd.conf for the main and guest networks.
-// Only CCMP-based modes are offered, and Protected Management Frames are always on.
-
 const SECURITY_MODES = {
   'wpa2-aes': { pmf: 1, lines: ['wpa=2', 'wpa_key_mgmt=WPA-PSK WPA-PSK-SHA256', 'rsn_pairwise=CCMP', 'wpa_passphrase={passphrase}'] },
   'wpa3-transition': { pmf: 1, lines: ['wpa=2', 'wpa_key_mgmt=WPA-PSK SAE', 'rsn_pairwise=CCMP', 'wpa_passphrase={passphrase}', 'sae_password={passphrase}'] },
@@ -39,7 +36,6 @@ function securityLines(mode, passphrase) {
   return [`ieee80211w=${pmf}`, ...lines.map(line => line.replace('{passphrase}', passphrase))];
 }
 
-// Call only after validateWifi() returned null.
 export function buildHostapdConfig(wifi) {
   const lines = [
     `interface=${wifi.iface}`,

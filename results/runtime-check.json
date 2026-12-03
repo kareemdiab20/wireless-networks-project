@@ -12,7 +12,7 @@
     "check": "Session token length/entropy",
     "v1": "VULNERABLE",
     "v2": "blocked",
-    "v1Detail": "token length 10 chars",
+    "v1Detail": "token length 11 chars",
     "v2Detail": "token length 64 chars"
   },
   {

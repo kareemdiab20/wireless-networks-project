@@ -23,7 +23,7 @@
         "CWE-327"
       ],
       "file": "lib/hostapd.js",
-      "line": 6,
+      "line": 4,
       "source": "wlint"
     },
     {
@@ -35,7 +35,7 @@
         "CWE-327"
       ],
       "file": "lib/hostapd.js",
-      "line": 26,
+      "line": 24,
       "source": "wlint"
     },
     {
@@ -59,7 +59,7 @@
         "CWE-1392"
       ],
       "file": "lib/hostapd.js",
-      "line": 27,
+      "line": 25,
       "source": "wlint"
     },
     {
@@ -71,7 +71,7 @@
         "CWE-1392"
       ],
       "file": "lib/hostapd.js",
-      "line": 29,
+      "line": 27,
       "source": "wlint"
     },
     {
@@ -83,7 +83,7 @@
         "CWE-327"
       ],
       "file": "lib/hostapd.js",
-      "line": 41,
+      "line": 39,
       "source": "wlint"
     },
     {
@@ -95,7 +95,7 @@
         "CWE-923"
       ],
       "file": "lib/hostapd.js",
-      "line": 39,
+      "line": 37,
       "source": "wlint"
     },
     {
@@ -107,7 +107,7 @@
         "CWE-923"
       ],
       "file": "lib/hostapd.js",
-      "line": 40,
+      "line": 38,
       "source": "wlint"
     },
     {

@@ -1,6 +1,3 @@
-// Runtime validation: starts a throwaway copy of each WiFiAdmin version on a random localhost port and sends the
-// same requests to both. Nothing leaves the machine; no shell-injection payloads are sent.
-// Usage: node evaluation/runtime-check.mjs <v1-dir> <v2-dir>
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -69,13 +66,11 @@ async function runVersion(label, sourceDir) {
     const shortKey = await request('POST', '/api/wifi', { token, body: { ssid: 'Lab', security: 'wpa2-aes', passphrase: 'abc' } });
     check('G14', 'Accepts WPA2 passphrase "abc"', shortKey.status === 200, `HTTP ${shortKey.status}`);
 
-    // A valid update that every version must accept, so the log check is meaningful for both.
     const secret = 'Valid#Pass-2026x';
     const valid = await request('POST', '/api/wifi', { token, body: { ssid: 'Lab', security: 'wpa2-aes', passphrase: secret } });
     const log = fs.existsSync(path.join(dir, 'wifiadmin.log')) ? fs.readFileSync(path.join(dir, 'wifiadmin.log'), 'utf8') : '';
     check('G09', 'Accepted passphrase appears in wifiadmin.log', log.includes(secret), `update HTTP ${valid.status}, ${log.includes(secret) ? 'found in log' : 'not in log'}`);
 
-    // Unknown sender + the SIM PIN shipped in v1's settings. STATUS maps to the harmless `uptime` command.
     const sms = await request('POST', '/api/sms/incoming', { body: { from: '+970000000000', text: 'STATUS 1234' } });
     const ran = sms.text.includes('executed');
     check('G13', 'SMS STATUS from unknown sender with default PIN', ran, `HTTP ${sms.status}, ${ran ? 'command ran' : 'ignored'}`);

@@ -1,5 +1,3 @@
-// LTE uplink management: APN profile and optional SMS remote control.
-// Subscriber keys (Ki/OPc) belong only in the USIM and the operator HSS and are never stored here.
 import crypto from 'node:crypto';
 import { execFile } from 'node:child_process';
 import { loadSettings, saveSettings } from './store.js';
@@ -50,8 +48,6 @@ function secretMatches(given, expected) {
   return crypto.timingSafeEqual(a, b);
 }
 
-// Called by the local modem daemon. SMS sender IDs can be spoofed, so control is off by
-// default and needs both an allow-listed sender and a long shared secret.
 export async function handleSms(from, text) {
   const control = loadSettings().cellular.smsControl || {};
   if (!control.enabled) return { ignored: true };

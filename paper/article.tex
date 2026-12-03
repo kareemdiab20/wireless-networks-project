@@ -29,7 +29,7 @@ Computer Science Department, An-Najah National University, Nablus, Palestine}}
 \maketitle
 
 \begin{abstract}
-Codex Security is an AI code-security reviewer from OpenAI that builds a threat model of a repository, reports vulnerabilities, validates them and proposes patches. It is a general-purpose tool: it does not ship knowledge about radio-layer settings such as WPA modes, IEEE 802.11w, Wi-Fi Protected Setup, guest isolation or 3GPP subscriber keys. Yet the software that manages access points and cellular routers decides exactly these settings. This paper presents a Wireless Security Pack that extends Codex Security in three ways: wireless scan instructions and a knowledge base loaded through the tool's project configuration, \texttt{wlint}, a deterministic checker for generated \texttt{hostapd} and cellular settings, and an import bridge that converts \texttt{wlint} results into Codex Security's native findings format. The pack is evaluated on WiFiAdmin, a purpose-built access-point manager with 14 known weaknesses, and on its fixed version. \texttt{wlint} reports 11 findings on the vulnerable version and none on the fixed one, covering 8 of the 14 weaknesses. A runtime check confirms 10 weaknesses on the vulnerable version and shows all 10 blocked after the fix. The findings import into Codex Security and export to SARIF. Model-based scans were refused by OpenAI's cyber-safety safeguard for the account used, so the comparison of the AI scanner with and without the pack is left as future work.
+Codex Security is an AI code-security reviewer from OpenAI that builds a threat model of a repository, reports vulnerabilities, validates them and proposes patches. It is a general-purpose tool: it does not ship knowledge about radio-layer settings such as WPA modes, IEEE 802.11w, Wi-Fi Protected Setup, guest isolation or 3GPP subscriber keys. Yet the software that manages access points and cellular routers decides exactly these settings. This paper presents a Wireless Security Pack that extends Codex Security in three ways: wireless scan instructions and a knowledge base loaded through the tool's project configuration, \texttt{wlint}, a deterministic checker for generated \texttt{hostapd} and cellular settings, and an import bridge that converts \texttt{wlint} results into Codex Security's native findings format. The pack is evaluated on WiFiAdmin, a purpose-built access-point manager with 14 known weaknesses, and on its fixed version. \texttt{wlint} raises 11 alerts on the vulnerable version; these alerts cover 8 of the 14 weaknesses. Its 16 rules raise no alert on the fixed version. A runtime check confirms 10 weaknesses on the vulnerable version and shows all 10 blocked after the fix. The alerts import into Codex Security and export to SARIF. Model-based scans were refused by OpenAI's cyber-safety safeguard for the account used. This study therefore does not show that the pack improves the accuracy of the AI scanner; that comparison is left as future work.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -46,7 +46,7 @@ Codex Security~\cite{codexsecurity} automates code security review with large la
 The contributions are:
 \begin{enumerate}
 \item A \textbf{Wireless Security Pack} that plugs into Codex Security through its documented extension points: ten wireless review rules (\texttt{scan.instructions\_file}) and a wireless knowledge base (\texttt{scan.knowledge\_base}).
-\item \textbf{\texttt{wlint}}, a deterministic checker with 16 rules for \texttt{hostapd} BSS blocks and cellular settings, and an \textbf{import bridge} that turns its results into native Codex Security findings, traced back to the line of code that emits each setting.
+\item \textbf{\texttt{wlint}}, a deterministic checker with 16 rules for \texttt{hostapd} BSS blocks and cellular settings, and an \textbf{import bridge} that turns its results into native Codex Security findings and attaches a likely source location for each setting.
 \item \textbf{WiFiAdmin}, a testbed with 14 documented weaknesses and a fixed version, plus a reproducible evaluation: configuration generation, \texttt{wlint}, before/after comparison and a runtime check.
 \end{enumerate}
 
@@ -130,7 +130,7 @@ CELL & 3 & $K_i$/$OP_c$ on device; SMS control without allowlist; plaintext APN 
 \end{table}
 
 \subsection{Import bridge}
-The bridge writes \texttt{wlint} results as a native \texttt{codex-security.findings} document (schema 1.0). It fills every field the schema requires: identifiers, rule, fingerprint, severity, confidence, CWE, location, code evidence and remediation. Because the configuration file is generated, a finding on \texttt{ieee80211w=0} is only useful if it points at the code that wrote it. The bridge therefore searches the application source for the directive and uses that line as the location (for example \texttt{lib/hostapd.js:26}). Codex Security's \texttt{scan import} validates the document against its schema and stores it as a completed scan, which can then be exported to SARIF or passed to \texttt{validate} and \texttt{patch}.
+The bridge writes \texttt{wlint} results as a native \texttt{codex-security.findings} document (schema 1.0). It fills every field the schema requires: identifiers, rule, fingerprint, severity, confidence, CWE, location, code evidence and remediation. Because the configuration file is generated, a finding on \texttt{ieee80211w=0} is more useful next to the code that wrote it. The bridge searches the application source for the directive text and uses the first matching line as the location (for example \texttt{lib/hostapd.js:24}). This is a text match, not data-flow analysis: it points to a likely source and must be confirmed by a reviewer. Codex Security's \texttt{scan import} validates the document against its schema and stores it as a completed scan, which can then be exported to SARIF or passed to \texttt{validate} and \texttt{patch}.
 
 \section{Testbed and Method}
 WiFiAdmin (about 220 lines of Node.js) manages an access point with a guest network through \texttt{hostapd} and an LTE uplink with APN settings, SIM data and SMS remote control. Version~1 contains the 14 weaknesses in Table~\ref{tab:coverage}; 10 are wireless-specific. Version~2 fixes all of them: only CCMP modes with PMF, WPS off, isolated guest BSS on \texttt{br-guest}, rejection of control characters, a 12--63 character passphrase, no $K_i$/$OP_c$, SMS control off by default with an allowlist and a 16-character secret, a scrypt-hashed administrator password, random 256-bit session tokens, \texttt{execFile} instead of a shell, and path checks on backups.
@@ -139,7 +139,7 @@ The list of weaknesses is kept outside the scanned folders so that no scanner ca
 
 \section{Results}
 \subsection{\texttt{wlint} and the generated configuration}
-On v1, \texttt{wlint} reports 11 findings: 1 critical, 6 high and 4 medium. On v2 it reports none, so the comparison classifies all 11 as resolved. The hostile request shows the injection directly. v1 accepts the SSID \verb|Lab\nwps_state=2\nap_pin=00000000|, WEP and a 3-character key, and writes the attacker's directives into the file, where \texttt{wlint} flags them as repeated (CFG-01). v2 rejects the same request.
+On v1, \texttt{wlint} raises 11 alerts: 1 critical, 6 high and 4 medium. The 11 alerts cover 8 of the 14 weaknesses, because some weaknesses produce several alerts (for example, WPS on and a static PIN). On v2 the same 16 rules raise no alert, so the comparison classifies all 11 as resolved. No alert means that these rules found nothing; it is not proof that v2 has no other weakness. The hostile request shows the injection directly. v1 accepts the SSID \verb|Lab\nwps_state=2\nap_pin=00000000|, WEP and a 3-character key, and writes the attacker's directives into the file, where \texttt{wlint} flags them as repeated (CFG-01). v2 rejects the same request.
 
 \begin{figure}[t]
 \centering
@@ -148,7 +148,7 @@ On v1, \texttt{wlint} reports 11 findings: 1 critical, 6 high and 4 medium. On v
   ybar, bar width=9pt, width=\columnwidth, height=4.3cm,
   symbolic x coords={critical,high,medium},
   xtick=data, ymin=0, ymax=7.5, ytick={0,2,4,6},
-  ylabel={findings}, ylabel style={font=\scriptsize},
+  ylabel={alerts}, ylabel style={font=\scriptsize},
   tick label style={font=\scriptsize},
   legend style={font=\scriptsize, at={(0.5,1.04)}, anchor=south, draw=none, legend columns=2, /tikz/every even column/.append style={column sep=8pt}},
   nodes near coords, nodes near coords style={font=\scriptsize},
@@ -158,7 +158,7 @@ On v1, \texttt{wlint} reports 11 findings: 1 critical, 6 high and 4 medium. On v
 \legend{v1 (vulnerable), v2 (fixed)}
 \end{axis}
 \end{tikzpicture}
-\caption{\texttt{wlint} findings by severity on the shipped configuration of each version.}
+\caption{\texttt{wlint} alerts by severity on the shipped configuration of each version. Zero means the 16 rules raised no alert.}
 \label{fig:severity}
 \end{figure}
 
@@ -195,17 +195,17 @@ G14 & No passphrase length check & \checkmark & \checkmark & vuln $\rightarrow$ 
 \end{table}
 
 \subsection{Integration with Codex Security}
-The 11 \texttt{wlint} findings pass Codex Security's schema check and are imported as a saved scan; the import report and SARIF export are produced by Codex Security itself. Normalizing the imported file gives the same identifiers as the original document, so model findings and \texttt{wlint} findings can be compared with one tool.
+The 11 \texttt{wlint} alerts pass Codex Security's schema check and are imported as a saved scan; the import report and SARIF export are produced by Codex Security itself. The import feature is part of the original tool; the contribution here is preparing \texttt{wlint} results for it. Normalizing the imported file gives the same identifiers as the original document, so future model findings and \texttt{wlint} alerts can be compared with one tool.
 
 The three model-based scans (v1, a retry of v1, and v2) stopped in the threat-model phase with the message that the content was ``flagged for possible cybersecurity risk''. The fixed version was refused in the same way, so the vulnerable code did not cause the refusal. The message points to OpenAI's Trusted Access for Cyber programme. The prompts were not reworded to get past the safeguard.
 
 \section{Discussion and Limitations}
-The two halves of the pack cover different weaknesses. \texttt{wlint} found every configuration-level weakness and none of the code-level ones (default credentials, tokens, command injection, path traversal, logging). This is the expected split: a rule checker sees the generated file, while an AI reviewer reads the code that produced it. The pack's instructions target both, but whether they raise the model's recall could not be measured without scan access. A practical lesson is that AI security tools may refuse legitimate defensive work, so a deterministic layer is useful even as a fallback.
+The results come from \texttt{wlint} and the runtime check only; no AI scan result is included. \texttt{wlint} covered every seeded configuration-level weakness and none of the code-level ones (default credentials, tokens, command injection, path traversal, logging). This is the expected split: a rule checker sees the generated file, while an AI reviewer reads the code that produced it. The pack's instructions target both, but whether they improve the model's recall could not be measured without scan access. A practical lesson is that AI security tools may refuse legitimate defensive work, so a deterministic layer is useful even as a fallback.
 
 Limitations: the testbed was written for this study and is small; the weaknesses are known in advance; no radio hardware was used, so PMF, WPS and isolation were checked in the generated file rather than over the air; \texttt{wlint} covers \texttt{hostapd} and one settings format, not OpenWrt UCI or vendor controllers.
 
 \section{Conclusion and Future Work}
-The Wireless Security Pack adds wireless knowledge to Codex Security through its own configuration and import interfaces, and \texttt{wlint} supplies deterministic checks whose results live inside the same tool. On WiFiAdmin it found all configuration-level wireless weaknesses, and a runtime check confirmed the fixes. Future work: run the model scans with and without the pack once access is granted and report recall on the 14 weaknesses; test real projects such as OpenWrt LuCI and cellular cores such as Magma; add UCI and \texttt{wpa\_supplicant} parsers; and verify PMF and WPS settings over the air with a test access point.
+The Wireless Security Pack adds wireless knowledge to Codex Security through its own configuration and import interfaces, and \texttt{wlint} supplies deterministic checks whose results live inside the same tool. On WiFiAdmin, \texttt{wlint} covered all seeded configuration-level wireless weaknesses, and a runtime check confirmed the fixes. The effect of the pack on the AI scanner remains untested. Future work: run the model scans with and without the pack once access is granted and report recall on the 14 weaknesses; test real projects such as OpenWrt LuCI and cellular cores such as Magma; add UCI and \texttt{wpa\_supplicant} parsers; and verify PMF and WPS settings over the air with a test access point.
 
 \section*{Code Availability}
 All code, the testbed, results and this article's source are in the project's GitHub repository (link on the title slide of the presentation). \texttt{npm run evaluate} reproduces every number in this paper.

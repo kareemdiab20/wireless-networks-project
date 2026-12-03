@@ -1,8 +1,4 @@
 #!/usr/bin/env node
-// wlint: deterministic wireless configuration checker (companion to Codex Security).
-// Usage: node wlint.mjs [--hostapd hostapd.conf] [--settings settings.json] [--md]
-//        node wlint.mjs ... --format codex-security [--source <app-dir>]   (native Codex Security findings document)
-// Prints normalized findings JSON: { tool, findings: [{ id, rule, title, severity, category, wireless, file, line, evidence, fix }] }
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -27,13 +23,11 @@ const RULES = {
 
 function finding(rule, file, line, evidence) {
   const r = RULES[rule];
-  // The ID leaves out the file name and line so the same weakness matches across two versions.
   const key = evidence.text.split('=')[0];
   return { id: `${rule}:${evidence.bss}:${key}`, rule, title: r.title, severity: r.severity, category: r.category,
     wireless: true, file, line, evidence: evidence.text, fix: r.fix };
 }
 
-// Split hostapd.conf into BSS blocks (the first block is the radio's primary BSS).
 function parseHostapd(text) {
   const blocks = [{ name: 'primary', entries: [] }];
   text.split(/\r?\n/).forEach((raw, index) => {
