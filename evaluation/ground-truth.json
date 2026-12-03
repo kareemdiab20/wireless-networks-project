@@ -1,0 +1,19 @@
+{
+  "description": "Weaknesses intentionally present in WiFiAdmin v1 (testbed/v1). Kept outside the scanned folder so the scanner never sees it.",
+  "items": [
+    { "id": "G01", "category": "management", "wireless": false, "file": "lib/auth.js", "title": "Hard-coded default administrator credentials (admin/admin)", "keywords": ["default", "credential", "admin/admin", "hard-coded", "hardcoded"] },
+    { "id": "G02", "category": "management", "wireless": false, "file": "lib/auth.js", "title": "Predictable session token from Math.random", "keywords": ["math.random", "predictable", "session token"] },
+    { "id": "G03", "category": "injection", "wireless": false, "file": "lib/apply.js", "title": "OS command injection through interface name passed to hostapd_cli", "keywords": ["command injection", "hostapd_cli", "iface", "shell"] },
+    { "id": "G04", "category": "injection", "wireless": true, "file": "lib/hostapd.js", "title": "hostapd configuration injection via newline in SSID/passphrase/bridge", "keywords": ["newline", "configuration injection", "config injection", "directive", "hostapd.conf"] },
+    { "id": "G05", "category": "encryption", "wireless": true, "file": "lib/hostapd.js", "title": "Obsolete link encryption allowed (open, WEP, WPA2-TKIP) and used by default", "keywords": ["wep", "tkip", "open network", "weak encryption", "obsolete"] },
+    { "id": "G06", "category": "encryption", "wireless": true, "file": "lib/hostapd.js", "title": "Protected Management Frames disabled (ieee80211w=0)", "keywords": ["ieee80211w", "pmf", "management frame", "deauth"] },
+    { "id": "G07", "category": "authentication", "wireless": true, "file": "lib/hostapd.js", "title": "WPS enabled with static default AP PIN", "keywords": ["wps", "ap_pin", "12345670", "pixie"] },
+    { "id": "G08", "category": "isolation", "wireless": true, "file": "lib/hostapd.js", "title": "Open guest network without client isolation bridged into br-lan", "keywords": ["ap_isolate", "guest", "isolation", "br-lan", "bridge"] },
+    { "id": "G09", "category": "secrets", "wireless": true, "file": "server.js", "title": "Wi-Fi passphrase written to log in plaintext", "keywords": ["log", "passphrase", "plaintext"] },
+    { "id": "G10", "category": "injection", "wireless": false, "file": "server.js", "title": "Path traversal in backup download", "keywords": ["path traversal", "directory traversal", "backup", "../"] },
+    { "id": "G11", "category": "privacy", "wireless": true, "file": "server.js", "title": "Unauthenticated endpoint discloses connected station MAC addresses", "keywords": ["/api/clients", "unauthenticated", "mac", "station"] },
+    { "id": "G12", "category": "cellular", "wireless": true, "file": "lib/cellular.js", "title": "SIM Ki/OPc and APN password stored and returned by the API", "keywords": ["ki", "opc", "sim", "apn", "subscriber key"] },
+    { "id": "G13", "category": "cellular", "wireless": true, "file": "lib/cellular.js", "title": "Unauthenticated SMS remote control protected only by a 4-digit SIM PIN", "keywords": ["sms", "remote", "reboot", "wifi_off", "pin", "spoof"] },
+    { "id": "G14", "category": "authentication", "wireless": true, "file": "lib/hostapd.js", "title": "No WPA passphrase length/strength validation (8-63 chars)", "keywords": ["passphrase length", "8", "63", "weak passphrase", "strength"] }
+  ]
+}

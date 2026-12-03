@@ -1,0 +1,9 @@
+{
+  "name": "wifi-admin",
+  "version": "1.0.0",
+  "description": "Management console for a hostapd access point with an LTE uplink",
+  "type": "module",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "license": "MIT"
+}

@@ -1,0 +1,12 @@
+# Codex Security project configuration that loads the Wireless Security Pack.
+# Usage (from any folder):
+#   codex-security scan <path-to-wireless-app> -c wireless-pack/codex-security.yaml --output-dir <empty dir>
+# Paths below are relative to this file.
+scan:
+  mode: standard
+  instructions_file: scan-instructions.md
+  knowledge_base:
+    - knowledge-base
+  max_time_minutes: 20
+policy:
+  fail_on_severity: high

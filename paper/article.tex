@@ -1,0 +1,225 @@
+\documentclass[conference]{IEEEtran}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,shapes.geometric}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{wnavy}{HTML}{12324A}
+\definecolor{wteal}{HTML}{0F8B8D}
+\definecolor{wamber}{HTML}{E8A33D}
+\definecolor{wred}{HTML}{C8423B}
+\definecolor{wgray}{HTML}{6B7785}
+
+\begin{document}
+
+\title{A Wireless Security Pack for Codex Security:\\Finding Wi-Fi and Cellular Misconfigurations in Access-Point Management Software}
+
+\author{\IEEEauthorblockN{Kareem Diab}
+\IEEEauthorblockA{Wireless Networks Course, Supervisor: Dr. Jehad M. Hamamreh\\
+Computer Science Department, An-Najah National University, Nablus, Palestine}}
+
+\maketitle
+
+\begin{abstract}
+Codex Security is an AI code-security reviewer from OpenAI that builds a threat model of a repository, reports vulnerabilities, validates them and proposes patches. It is a general-purpose tool: it does not ship knowledge about radio-layer settings such as WPA modes, IEEE 802.11w, Wi-Fi Protected Setup, guest isolation or 3GPP subscriber keys. Yet the software that manages access points and cellular routers decides exactly these settings. This paper presents a Wireless Security Pack that extends Codex Security in three ways: wireless scan instructions and a knowledge base loaded through the tool's project configuration, \texttt{wlint}, a deterministic checker for generated \texttt{hostapd} and cellular settings, and an import bridge that converts \texttt{wlint} results into Codex Security's native findings format. The pack is evaluated on WiFiAdmin, a purpose-built access-point manager with 14 known weaknesses, and on its fixed version. \texttt{wlint} reports 11 findings on the vulnerable version and none on the fixed one, covering 8 of the 14 weaknesses. A runtime check confirms 10 weaknesses on the vulnerable version and shows all 10 blocked after the fix. The findings import into Codex Security and export to SARIF. Model-based scans were refused by OpenAI's cyber-safety safeguard for the account used, so the comparison of the AI scanner with and without the pack is left as future work.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Wi-Fi security, WPA3, IEEE 802.11w, WPS, LTE, SIM, static analysis, AI code review, Codex Security
+\end{IEEEkeywords}
+
+\section{Introduction}
+Most attacks on a wireless network do not break the cryptography. They use a setting that should not have been enabled: an open guest network bridged into the office LAN, WPS left on with a default PIN, TKIP still accepted for old clients, or management frames sent without protection so that any nearby device can disconnect users~\cite{viehboeck2011wps,vanhoef2017krack}. On cellular routers the same pattern appears as SIM credentials stored on the device or SMS commands accepted from any sender.
+
+These settings are rarely typed by hand. They are produced by management software: web consoles, controllers and provisioning scripts that write \texttt{hostapd.conf} or modem configuration. A weakness in that software reaches every access point it manages. Reviewing such code is therefore a wireless security task as much as a software one.
+
+Codex Security~\cite{codexsecurity} automates code security review with large language models. It reads a repository, writes a threat model, searches for vulnerabilities and can validate and patch them. Its prompts and rubrics are general. The question studied here is how to give it wireless-specific knowledge, and how to check results that depend on a probabilistic model with a deterministic tool.
+
+The contributions are:
+\begin{enumerate}
+\item A \textbf{Wireless Security Pack} that plugs into Codex Security through its documented extension points: ten wireless review rules (\texttt{scan.instructions\_file}) and a wireless knowledge base (\texttt{scan.knowledge\_base}).
+\item \textbf{\texttt{wlint}}, a deterministic checker with 16 rules for \texttt{hostapd} BSS blocks and cellular settings, and an \textbf{import bridge} that turns its results into native Codex Security findings, traced back to the line of code that emits each setting.
+\item \textbf{WiFiAdmin}, a testbed with 14 documented weaknesses and a fixed version, plus a reproducible evaluation: configuration generation, \texttt{wlint}, before/after comparison and a runtime check.
+\end{enumerate}
+
+\section{Background}
+\subsection{Codex Security}
+Codex Security is distributed as the npm package \texttt{@openai/codex-security}~\cite{codexsecurity}. A standard scan inventories the repository, builds a threat model, searches for candidate issues and writes \texttt{findings.json}, a Markdown report and an optional SARIF export. Each finding carries a rule identifier, severity, confidence, taxonomy (CWE), source locations, code evidence and a remediation. The tool can also import findings produced elsewhere as a saved scan, validate a finding, and generate and verify a patch. Behaviour is extended through a project file (\texttt{codex-security.yaml}) that can append scan instructions and attach knowledge-base files.
+
+\subsection{Wireless attack surface in configuration}
+\textbf{Encryption.} WEP keys can be recovered from captured traffic, and TKIP is deprecated in IEEE 802.11~\cite{ieee80211}. WPA2 with CCMP is the minimum; WPA3 replaces the pre-shared-key handshake with SAE, which resists offline dictionary attacks~\cite{wpa3spec}, although early implementations leaked timing and cache side channels~\cite{vanhoef2020dragonblood}. Short WPA2 passphrases remain open to handshake cracking.
+
+\textbf{Management frames.} Without Protected Management Frames (IEEE 802.11w, \texttt{ieee80211w}), deauthentication frames can be forged, which disconnects clients and helps attacks that need a fresh handshake. WPA3-SAE requires PMF~\cite{wpa3spec}.
+
+\textbf{WPS.} The WPS PIN is checked in two halves, so it can be brute-forced in about 11\,000 attempts~\cite{viehboeck2011wps}, and some chipsets leak it offline.
+
+\textbf{Isolation.} A guest BSS needs client isolation (\texttt{ap\_isolate}) and its own bridge or VLAN; otherwise guests reach each other and the internal network.
+
+\textbf{Cellular.} The subscriber key $K_i$ and $OP_c$ are the root of LTE authentication (AKA) and must stay in the USIM and the operator's HSS~\cite{3gpp33401,3gpp35206}. SMS sender numbers can be spoofed, so SMS is not an authenticated control channel.
+
+\section{The Wireless Security Pack}
+Fig.~\ref{fig:arch} shows how the parts fit together. The pack does not modify Codex Security's source code. It uses the tool's documented configuration and import paths, so it keeps working when the tool is updated.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  font=\scriptsize,
+  box/.style={draw=#1, fill=#1!12, rounded corners=2pt, minimum width=2.25cm, minimum height=0.75cm, align=center, line width=0.6pt},
+  box/.default=wnavy,
+  arr/.style={-{Stealth[length=2mm]}, line width=0.6pt, draw=wgray},
+  node distance=0.45cm and 0.5cm]
+  \node[box=wgray] (app) {WiFiAdmin source\\(v1 / v2)};
+  \node[box=wteal, right=1.1cm of app, yshift=0.75cm] (pack) {Wireless pack\\instructions + KB};
+  \node[box=wnavy, right=1.1cm of app, yshift=-0.55cm] (cs) {Codex Security\\model scan};
+  \node[box=wgray, below=0.55cm of app] (conf) {generated\\\texttt{hostapd.conf}};
+  \node[box=wteal, below=0.55cm of cs] (wlint) {\texttt{wlint}\\16 rules};
+  \node[box=wteal, below=0.5cm of wlint] (bridge) {import bridge\\\texttt{codex-format}};
+  \node[box=wnavy, left=0.5cm of bridge] (import) {Codex Security\\\texttt{scan import}};
+  \node[box=wamber, below=0.5cm of import, xshift=0.95cm] (out) {findings.json $\cdot$ SARIF $\cdot$ compare v1/v2};
+  \draw[arr] (pack) -- (cs);
+  \draw[arr] (app.east) -- (cs.west);
+  \draw[arr] (app) -- (conf);
+  \draw[arr] (conf.east) -- (wlint.west);
+  \draw[arr] (wlint) -- (bridge);
+  \draw[arr] (bridge) -- (import);
+  \draw[arr] (import) -- (out);
+  \draw[arr] (cs.east) -- ++(0.35,0) |- (out.east);
+\end{tikzpicture}
+\caption{Architecture. The wireless pack enriches the model scan; \texttt{wlint} checks the generated configuration deterministically; the bridge stores its results inside Codex Security next to the model findings.}
+\label{fig:arch}
+\end{figure}
+
+\subsection{Scan instructions and knowledge base}
+The instructions list ten wireless review rules (link encryption, PMF, WPS, passphrase policy, guest isolation, configuration-file injection, station privacy, cellular credentials, SMS control, management plane). For each wireless finding the model is asked to state who can exploit it, from what range, and the standards-based fix. The knowledge base gives the secure value and the reason for each \texttt{hostapd} directive and for 3GPP credentials. A single project file loads both:
+\begin{verbatim}
+scan:
+  instructions_file: scan-instructions.md
+  knowledge_base: [knowledge-base]
+\end{verbatim}
+Codex Security's dry run accepts this file and reports both paths as loaded.
+
+\subsection{\texttt{wlint}}
+\texttt{wlint} parses \texttt{hostapd.conf}~\cite{hostapd} into BSS blocks (the primary BSS and each \texttt{bss=} section) and checks every block (Table~\ref{tab:rules}). A repeated directive inside one block is reported because \texttt{hostapd} reads one directive per line: if a user value containing a newline reaches the file, the attacker's line appears as a second copy of a directive. Findings get a stable identifier made of rule, BSS and directive, so the same weakness matches across two versions even when line numbers change.
+
+\begin{table}[t]
+\caption{\texttt{wlint} rules}
+\label{tab:rules}
+\centering
+\footnotesize
+\begin{tabular}{@{}l l p{4.6cm}@{}}
+\toprule
+Group & Rules & Condition \\
+\midrule
+ENC & 4 & open BSS, WEP, TKIP pairwise, WPA1 \\
+PMF & 2 & \texttt{ieee80211w=0}; SAE-only without \texttt{ieee80211w=2} \\
+WPS & 2 & \texttt{wps\_state}$\neq$0; static \texttt{ap\_pin} \\
+PSK & 2 & length outside 8--63; shorter than 12 \\
+ISO & 2 & guest without \texttt{ap\_isolate=1}; guest on LAN bridge \\
+CFG & 1 & directive repeated within one BSS (injection) \\
+CELL & 3 & $K_i$/$OP_c$ on device; SMS control without allowlist; plaintext APN password \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Import bridge}
+The bridge writes \texttt{wlint} results as a native \texttt{codex-security.findings} document (schema 1.0). It fills every field the schema requires: identifiers, rule, fingerprint, severity, confidence, CWE, location, code evidence and remediation. Because the configuration file is generated, a finding on \texttt{ieee80211w=0} is only useful if it points at the code that wrote it. The bridge therefore searches the application source for the directive and uses that line as the location (for example \texttt{lib/hostapd.js:26}). Codex Security's \texttt{scan import} validates the document against its schema and stores it as a completed scan, which can then be exported to SARIF or passed to \texttt{validate} and \texttt{patch}.
+
+\section{Testbed and Method}
+WiFiAdmin (about 220 lines of Node.js) manages an access point with a guest network through \texttt{hostapd} and an LTE uplink with APN settings, SIM data and SMS remote control. Version~1 contains the 14 weaknesses in Table~\ref{tab:coverage}; 10 are wireless-specific. Version~2 fixes all of them: only CCMP modes with PMF, WPS off, isolated guest BSS on \texttt{br-guest}, rejection of control characters, a 12--63 character passphrase, no $K_i$/$OP_c$, SMS control off by default with an allowlist and a 16-character secret, a scrypt-hashed administrator password, random 256-bit session tokens, \texttt{execFile} instead of a shell, and path checks on backups.
+
+The list of weaknesses is kept outside the scanned folders so that no scanner can read it. The evaluation script runs five steps: (1)~generate \texttt{hostapd.conf} with each version's real generator, from its shipped settings and from a hostile request; (2)~run \texttt{wlint}; (3)~convert to Codex Security findings and import; (4)~compare v1 and v2; (5)~start each version on a random localhost port and send the same requests to both. The runtime step never sends shell-injection payloads; the command-injection fix is checked with a unit test that confirms v2 rejects the interface name before any process starts.
+
+\section{Results}
+\subsection{\texttt{wlint} and the generated configuration}
+On v1, \texttt{wlint} reports 11 findings: 1 critical, 6 high and 4 medium. On v2 it reports none, so the comparison classifies all 11 as resolved. The hostile request shows the injection directly. v1 accepts the SSID \verb|Lab\nwps_state=2\nap_pin=00000000|, WEP and a 3-character key, and writes the attacker's directives into the file, where \texttt{wlint} flags them as repeated (CFG-01). v2 rejects the same request.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  ybar, bar width=9pt, width=\columnwidth, height=4.3cm,
+  symbolic x coords={critical,high,medium},
+  xtick=data, ymin=0, ymax=7.5, ytick={0,2,4,6},
+  ylabel={findings}, ylabel style={font=\scriptsize},
+  tick label style={font=\scriptsize},
+  legend style={font=\scriptsize, at={(0.5,1.04)}, anchor=south, draw=none, legend columns=2, /tikz/every even column/.append style={column sep=8pt}},
+  nodes near coords, nodes near coords style={font=\scriptsize},
+  axis lines*=left, enlarge x limits=0.25]
+\addplot[fill=wred, draw=none] coordinates {(critical,1) (high,6) (medium,4)};
+\addplot[fill=wteal, draw=none] coordinates {(critical,0) (high,0) (medium,0)};
+\legend{v1 (vulnerable), v2 (fixed)}
+\end{axis}
+\end{tikzpicture}
+\caption{\texttt{wlint} findings by severity on the shipped configuration of each version.}
+\label{fig:severity}
+\end{figure}
+
+\subsection{Runtime validation}
+Ten weaknesses can be exercised over HTTP. All ten succeed on v1 and are blocked on v2. Examples: \texttt{admin/admin} logs in on v1 (HTTP 200) and fails on v2 (401). v1 issues a 10--11 character token from \texttt{Math.random}, while v2 issues a 64-character random token. \texttt{/api/backup?file=../data/settings.json} returns the whole settings file, including $K_i$, on v1 and is refused on v2 (400). An SMS \texttt{STATUS 1234} from an unknown number runs a command on v1 and is ignored on v2. After a valid Wi-Fi update, the passphrase appears in v1's log but not in v2's.
+
+\begin{table}[t]
+\caption{Coverage of the 14 seeded weaknesses (W = wireless)}
+\label{tab:coverage}
+\centering
+\footnotesize
+\begin{tabular}{@{}l p{3.55cm} c c c@{}}
+\toprule
+ID & Weakness & W & \texttt{wlint} & Runtime v1$\rightarrow$v2 \\
+\midrule
+G01 & Default admin/admin & & -- & vuln $\rightarrow$ blocked \\
+G02 & \texttt{Math.random} session token & & -- & vuln $\rightarrow$ blocked \\
+G03 & Command injection (interface) & & -- & unit test (v2) \\
+G04 & \texttt{hostapd.conf} injection & \checkmark & \checkmark & vuln $\rightarrow$ blocked \\
+G05 & Open / WEP / TKIP allowed & \checkmark & \checkmark & vuln $\rightarrow$ blocked \\
+G06 & PMF disabled & \checkmark & \checkmark & config only \\
+G07 & WPS with static PIN & \checkmark & \checkmark & config only \\
+G08 & Guest: no isolation, LAN bridge & \checkmark & \checkmark & config only \\
+G09 & Passphrase in log & \checkmark & -- & vuln $\rightarrow$ blocked \\
+G10 & Path traversal (backup) & & -- & vuln $\rightarrow$ blocked \\
+G11 & Station MACs without login & \checkmark & -- & vuln $\rightarrow$ blocked \\
+G12 & $K_i$/$OP_c$, APN password exposed & \checkmark & \checkmark & vuln $\rightarrow$ blocked \\
+G13 & SMS control, no allowlist & \checkmark & \checkmark & vuln $\rightarrow$ blocked \\
+G14 & No passphrase length check & \checkmark & \checkmark & vuln $\rightarrow$ blocked \\
+\midrule
+ & \textbf{Total} & 10 & 8 & 10 + 1 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Integration with Codex Security}
+The 11 \texttt{wlint} findings pass Codex Security's schema check and are imported as a saved scan; the import report and SARIF export are produced by Codex Security itself. Normalizing the imported file gives the same identifiers as the original document, so model findings and \texttt{wlint} findings can be compared with one tool.
+
+The three model-based scans (v1, a retry of v1, and v2) stopped in the threat-model phase with the message that the content was ``flagged for possible cybersecurity risk''. The fixed version was refused in the same way, so the vulnerable code did not cause the refusal. The message points to OpenAI's Trusted Access for Cyber programme. The prompts were not reworded to get past the safeguard.
+
+\section{Discussion and Limitations}
+The two halves of the pack cover different weaknesses. \texttt{wlint} found every configuration-level weakness and none of the code-level ones (default credentials, tokens, command injection, path traversal, logging). This is the expected split: a rule checker sees the generated file, while an AI reviewer reads the code that produced it. The pack's instructions target both, but whether they raise the model's recall could not be measured without scan access. A practical lesson is that AI security tools may refuse legitimate defensive work, so a deterministic layer is useful even as a fallback.
+
+Limitations: the testbed was written for this study and is small; the weaknesses are known in advance; no radio hardware was used, so PMF, WPS and isolation were checked in the generated file rather than over the air; \texttt{wlint} covers \texttt{hostapd} and one settings format, not OpenWrt UCI or vendor controllers.
+
+\section{Conclusion and Future Work}
+The Wireless Security Pack adds wireless knowledge to Codex Security through its own configuration and import interfaces, and \texttt{wlint} supplies deterministic checks whose results live inside the same tool. On WiFiAdmin it found all configuration-level wireless weaknesses, and a runtime check confirmed the fixes. Future work: run the model scans with and without the pack once access is granted and report recall on the 14 weaknesses; test real projects such as OpenWrt LuCI and cellular cores such as Magma; add UCI and \texttt{wpa\_supplicant} parsers; and verify PMF and WPS settings over the air with a test access point.
+
+\section*{Code Availability}
+All code, the testbed, results and this article's source are in the project's GitHub repository (link on the title slide of the presentation). \texttt{npm run evaluate} reproduces every number in this paper.
+
+\begin{thebibliography}{9}
+\bibitem{codexsecurity} OpenAI, ``Codex Security: CLI and TypeScript SDK,'' GitHub repository, 2026. [Online]. Available: \url{https://github.com/openai/codex-security}
+\bibitem{ieee80211} \emph{IEEE Standard for Information Technology---Telecommunications and Information Exchange between Systems---Part 11: Wireless LAN MAC and PHY Specifications}, IEEE Std 802.11-2020, 2021.
+\bibitem{wpa3spec} Wi-Fi Alliance, \emph{WPA3 Specification}, Version 3.0, Dec. 2020.
+\bibitem{vanhoef2017krack} M. Vanhoef and F. Piessens, ``Key reinstallation attacks: Forcing nonce reuse in WPA2,'' in \emph{Proc. ACM CCS}, 2017, pp. 1313--1328.
+\bibitem{vanhoef2020dragonblood} M. Vanhoef and E. Ronen, ``Dragonblood: Analyzing the Dragonfly handshake of WPA3 and EAP-pwd,'' in \emph{Proc. IEEE S\&P}, 2020, pp. 517--533.
+\bibitem{viehboeck2011wps} S. Viehb\"ock, ``Brute forcing Wi-Fi Protected Setup,'' technical report, Dec. 2011.
+\bibitem{3gpp33401} 3GPP, ``3GPP System Architecture Evolution (SAE); Security architecture,'' TS 33.401.
+\bibitem{3gpp35206} 3GPP, ``Specification of the MILENAGE algorithm set; Document 2: Algorithm specification,'' TS 35.206.
+\bibitem{hostapd} J. Malinen, ``hostapd: IEEE 802.11 AP, IEEE 802.1X/WPA/WPA2/EAP/RADIUS Authenticator,'' [Online]. Available: \url{https://w1.fi/hostapd/}
+\end{thebibliography}
+
+\end{document}

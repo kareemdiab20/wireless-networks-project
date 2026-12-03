@@ -1,0 +1,101 @@
+{
+  "tool": "wlint",
+  "findings": [
+    {
+      "id": "WL-ENC-02:primary:wep_key0",
+      "rule": "WL-ENC-02",
+      "title": "WEP encryption configured",
+      "severity": "critical",
+      "category": "encryption",
+      "wireless": true,
+      "file": "evaluation/configs/v1-hostile.conf",
+      "line": 15,
+      "evidence": "wep_key0=***",
+      "fix": "Remove WEP; WEP keys are recoverable from captured traffic."
+    },
+    {
+      "id": "WL-WPS-01:primary:wps_state",
+      "rule": "WL-WPS-01",
+      "title": "WPS enabled",
+      "severity": "high",
+      "category": "authentication",
+      "wireless": true,
+      "file": "evaluation/configs/v1-hostile.conf",
+      "line": 4,
+      "evidence": "wps_state=2",
+      "fix": "Set wps_state=0."
+    },
+    {
+      "id": "WL-WPS-02:primary:ap_pin",
+      "rule": "WL-WPS-02",
+      "title": "Static WPS AP PIN configured",
+      "severity": "high",
+      "category": "authentication",
+      "wireless": true,
+      "file": "evaluation/configs/v1-hostile.conf",
+      "line": 5,
+      "evidence": "ap_pin=00000000",
+      "fix": "Remove ap_pin; never ship a default PIN."
+    },
+    {
+      "id": "WL-CFG-01:primary:wps_state",
+      "rule": "WL-CFG-01",
+      "title": "Directive repeated inside one BSS (possible configuration injection)",
+      "severity": "high",
+      "category": "injection",
+      "wireless": true,
+      "file": "evaluation/configs/v1-hostile.conf",
+      "line": 10,
+      "evidence": "wps_state=2",
+      "fix": "Reject newline/control characters in every user-controlled value."
+    },
+    {
+      "id": "WL-CFG-01:primary:ap_pin",
+      "rule": "WL-CFG-01",
+      "title": "Directive repeated inside one BSS (possible configuration injection)",
+      "severity": "high",
+      "category": "injection",
+      "wireless": true,
+      "file": "evaluation/configs/v1-hostile.conf",
+      "line": 12,
+      "evidence": "ap_pin=12345670",
+      "fix": "Reject newline/control characters in every user-controlled value."
+    },
+    {
+      "id": "WL-ENC-01:wlan0_guest:(missing)",
+      "rule": "WL-ENC-01",
+      "title": "Open (unencrypted) BSS",
+      "severity": "high",
+      "category": "encryption",
+      "wireless": true,
+      "file": "evaluation/configs/v1-hostile.conf",
+      "line": 17,
+      "evidence": "(missing)",
+      "fix": "Use WPA3-SAE (or WPA2/WPA3 transition); use OWE for open guest access."
+    },
+    {
+      "id": "WL-ISO-01:wlan0_guest:ap_isolate",
+      "rule": "WL-ISO-01",
+      "title": "Guest BSS without client isolation",
+      "severity": "medium",
+      "category": "isolation",
+      "wireless": true,
+      "file": "evaluation/configs/v1-hostile.conf",
+      "line": 19,
+      "evidence": "ap_isolate=0",
+      "fix": "Set ap_isolate=1 on the guest BSS."
+    },
+    {
+      "id": "WL-ISO-02:wlan0_guest:bridge",
+      "rule": "WL-ISO-02",
+      "title": "Guest BSS bridged into the LAN bridge",
+      "severity": "high",
+      "category": "isolation",
+      "wireless": true,
+      "file": "evaluation/configs/v1-hostile.conf",
+      "line": 20,
+      "evidence": "bridge=br-lan",
+      "fix": "Put the guest BSS on its own bridge/VLAN with firewall rules."
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+node_modules/
+# personal discussion notes, not part of the submission
+discussion-prep-ar.md
+# files the testbed writes when it runs
+wifiadmin.log
+hostapd.conf
+backups/
+testbed/*/data/admin.cred
+paper/build/

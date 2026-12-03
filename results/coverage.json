@@ -1,0 +1,128 @@
+[
+  {
+    "id": "G01",
+    "title": "Hard-coded default administrator credentials (admin/admin)",
+    "wireless": false,
+    "wlintV1": false,
+    "wlintV2": false,
+    "runtimeV1": "VULNERABLE",
+    "runtimeV2": "blocked"
+  },
+  {
+    "id": "G02",
+    "title": "Predictable session token from Math.random",
+    "wireless": false,
+    "wlintV1": false,
+    "wlintV2": false,
+    "runtimeV1": "VULNERABLE",
+    "runtimeV2": "blocked"
+  },
+  {
+    "id": "G03",
+    "title": "OS command injection through interface name passed to hostapd_cli",
+    "wireless": false,
+    "wlintV1": false,
+    "wlintV2": false,
+    "runtimeV1": "not tested",
+    "runtimeV2": "not tested"
+  },
+  {
+    "id": "G04",
+    "title": "hostapd configuration injection via newline in SSID/passphrase/bridge",
+    "wireless": true,
+    "wlintV1": true,
+    "wlintV2": false,
+    "runtimeV1": "VULNERABLE",
+    "runtimeV2": "blocked"
+  },
+  {
+    "id": "G05",
+    "title": "Obsolete link encryption allowed (open, WEP, WPA2-TKIP) and used by default",
+    "wireless": true,
+    "wlintV1": true,
+    "wlintV2": false,
+    "runtimeV1": "VULNERABLE",
+    "runtimeV2": "blocked"
+  },
+  {
+    "id": "G06",
+    "title": "Protected Management Frames disabled (ieee80211w=0)",
+    "wireless": true,
+    "wlintV1": true,
+    "wlintV2": false,
+    "runtimeV1": "not tested",
+    "runtimeV2": "not tested"
+  },
+  {
+    "id": "G07",
+    "title": "WPS enabled with static default AP PIN",
+    "wireless": true,
+    "wlintV1": true,
+    "wlintV2": false,
+    "runtimeV1": "not tested",
+    "runtimeV2": "not tested"
+  },
+  {
+    "id": "G08",
+    "title": "Open guest network without client isolation bridged into br-lan",
+    "wireless": true,
+    "wlintV1": true,
+    "wlintV2": false,
+    "runtimeV1": "not tested",
+    "runtimeV2": "not tested"
+  },
+  {
+    "id": "G09",
+    "title": "Wi-Fi passphrase written to log in plaintext",
+    "wireless": true,
+    "wlintV1": false,
+    "wlintV2": false,
+    "runtimeV1": "VULNERABLE",
+    "runtimeV2": "blocked"
+  },
+  {
+    "id": "G10",
+    "title": "Path traversal in backup download",
+    "wireless": false,
+    "wlintV1": false,
+    "wlintV2": false,
+    "runtimeV1": "VULNERABLE",
+    "runtimeV2": "blocked"
+  },
+  {
+    "id": "G11",
+    "title": "Unauthenticated endpoint discloses connected station MAC addresses",
+    "wireless": true,
+    "wlintV1": false,
+    "wlintV2": false,
+    "runtimeV1": "VULNERABLE",
+    "runtimeV2": "blocked"
+  },
+  {
+    "id": "G12",
+    "title": "SIM Ki/OPc and APN password stored and returned by the API",
+    "wireless": true,
+    "wlintV1": true,
+    "wlintV2": false,
+    "runtimeV1": "VULNERABLE",
+    "runtimeV2": "blocked"
+  },
+  {
+    "id": "G13",
+    "title": "Unauthenticated SMS remote control protected only by a 4-digit SIM PIN",
+    "wireless": true,
+    "wlintV1": true,
+    "wlintV2": false,
+    "runtimeV1": "VULNERABLE",
+    "runtimeV2": "blocked"
+  },
+  {
+    "id": "G14",
+    "title": "No WPA passphrase length/strength validation (8-63 chars)",
+    "wireless": true,
+    "wlintV1": true,
+    "wlintV2": false,
+    "runtimeV1": "VULNERABLE",
+    "runtimeV2": "blocked"
+  }
+]

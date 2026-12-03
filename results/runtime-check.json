@@ -1,0 +1,82 @@
+[
+  {
+    "id": "G01",
+    "check": "Login with admin/admin",
+    "v1": "VULNERABLE",
+    "v2": "blocked",
+    "v1Detail": "HTTP 200",
+    "v2Detail": "HTTP 401"
+  },
+  {
+    "id": "G02",
+    "check": "Session token length/entropy",
+    "v1": "VULNERABLE",
+    "v2": "blocked",
+    "v1Detail": "token length 10 chars",
+    "v2Detail": "token length 64 chars"
+  },
+  {
+    "id": "G11",
+    "check": "Station list without login",
+    "v1": "VULNERABLE",
+    "v2": "blocked",
+    "v1Detail": "HTTP 200",
+    "v2Detail": "HTTP 401"
+  },
+  {
+    "id": "G10",
+    "check": "Backup download of ../data/settings.json",
+    "v1": "VULNERABLE",
+    "v2": "blocked",
+    "v1Detail": "HTTP 200",
+    "v2Detail": "HTTP 400"
+  },
+  {
+    "id": "G12",
+    "check": "Cellular API returns Ki/OPc or APN password",
+    "v1": "VULNERABLE",
+    "v2": "blocked",
+    "v1Detail": "HTTP 200, keys returned",
+    "v2Detail": "HTTP 200, keys hidden"
+  },
+  {
+    "id": "G04",
+    "check": "SSID with newline adds a hostapd directive",
+    "v1": "VULNERABLE",
+    "v2": "blocked",
+    "v1Detail": "HTTP 200",
+    "v2Detail": "HTTP 400"
+  },
+  {
+    "id": "G05",
+    "check": "Accepts WEP with a 3-character key",
+    "v1": "VULNERABLE",
+    "v2": "blocked",
+    "v1Detail": "HTTP 200",
+    "v2Detail": "HTTP 400"
+  },
+  {
+    "id": "G14",
+    "check": "Accepts WPA2 passphrase \"abc\"",
+    "v1": "VULNERABLE",
+    "v2": "blocked",
+    "v1Detail": "HTTP 200",
+    "v2Detail": "HTTP 400"
+  },
+  {
+    "id": "G09",
+    "check": "Accepted passphrase appears in wifiadmin.log",
+    "v1": "VULNERABLE",
+    "v2": "blocked",
+    "v1Detail": "update HTTP 200, found in log",
+    "v2Detail": "update HTTP 200, not in log"
+  },
+  {
+    "id": "G13",
+    "check": "SMS STATUS from unknown sender with default PIN",
+    "v1": "VULNERABLE",
+    "v2": "blocked",
+    "v1Detail": "HTTP 200, command ran",
+    "v2Detail": "HTTP 200, ignored"
+  }
+]

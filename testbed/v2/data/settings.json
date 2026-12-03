@@ -1,0 +1,26 @@
+{
+  "wifi": {
+    "iface": "wlan0",
+    "ssid": "Najah-Lab",
+    "security": "wpa3-transition",
+    "passphrase": "",
+    "channel": 6,
+    "country": "PS",
+    "guest": {
+      "enabled": false,
+      "ssid": "Najah-Guest",
+      "security": "wpa3-sae",
+      "passphrase": ""
+    }
+  },
+  "cellular": {
+    "apn": "internet",
+    "apnUser": "",
+    "apnPassword": "",
+    "smsControl": {
+      "enabled": false,
+      "allowedSenders": [],
+      "secret": ""
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "wireless-security-pack-for-codex-security",
+  "version": "1.0.0",
+  "description": "Wireless (Wi-Fi + cellular) security pack for OpenAI Codex Security: scan instructions, knowledge base, wlint config checker and an import bridge, evaluated on a vulnerable and a fixed access-point manager",
+  "type": "module",
+  "private": true,
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "test": "node --test tools/test/tools.test.mjs && node --test evaluation/apply-check.test.mjs",
+    "evaluate": "node evaluation/evaluate.mjs",
+    "wlint:v1": "node tools/wlint.mjs --hostapd evaluation/configs/v1-default.conf --settings testbed/v1/data/settings.json --md",
+    "scan:pack": "npx @openai/codex-security scan testbed/v1 -c wireless-pack/codex-security.yaml --headless",
+    "scan:import": "npx @openai/codex-security scan import results/codex-security/wlint-v1.findings.json"
+  },
+  "license": "MIT"
+}

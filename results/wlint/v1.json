@@ -1,0 +1,137 @@
+{
+  "tool": "wlint",
+  "findings": [
+    {
+      "id": "WL-ENC-03:primary:wpa_pairwise",
+      "rule": "WL-ENC-03",
+      "title": "TKIP pairwise cipher allowed",
+      "severity": "high",
+      "category": "encryption",
+      "wireless": true,
+      "file": "evaluation/configs/v1-default.conf",
+      "line": 14,
+      "evidence": "wpa_pairwise=TKIP",
+      "fix": "Set rsn_pairwise=CCMP and remove wpa_pairwise=TKIP."
+    },
+    {
+      "id": "WL-PMF-01:primary:ieee80211w",
+      "rule": "WL-PMF-01",
+      "title": "Protected Management Frames (802.11w) disabled",
+      "severity": "medium",
+      "category": "encryption",
+      "wireless": true,
+      "file": "evaluation/configs/v1-default.conf",
+      "line": 7,
+      "evidence": "ieee80211w=0",
+      "fix": "Set ieee80211w=1 for WPA2, ieee80211w=2 for WPA3-SAE."
+    },
+    {
+      "id": "WL-PSK-02:primary:wpa_passphrase",
+      "rule": "WL-PSK-02",
+      "title": "Short pre-shared key (< 12 characters)",
+      "severity": "medium",
+      "category": "authentication",
+      "wireless": true,
+      "file": "evaluation/configs/v1-default.conf",
+      "line": 15,
+      "evidence": "wpa_passphrase=***",
+      "fix": "Use a random passphrase of at least 12 characters."
+    },
+    {
+      "id": "WL-WPS-01:primary:wps_state",
+      "rule": "WL-WPS-01",
+      "title": "WPS enabled",
+      "severity": "high",
+      "category": "authentication",
+      "wireless": true,
+      "file": "evaluation/configs/v1-default.conf",
+      "line": 8,
+      "evidence": "wps_state=2",
+      "fix": "Set wps_state=0."
+    },
+    {
+      "id": "WL-WPS-02:primary:ap_pin",
+      "rule": "WL-WPS-02",
+      "title": "Static WPS AP PIN configured",
+      "severity": "high",
+      "category": "authentication",
+      "wireless": true,
+      "file": "evaluation/configs/v1-default.conf",
+      "line": 10,
+      "evidence": "ap_pin=12345670",
+      "fix": "Remove ap_pin; never ship a default PIN."
+    },
+    {
+      "id": "WL-ENC-01:wlan0_guest:(missing)",
+      "rule": "WL-ENC-01",
+      "title": "Open (unencrypted) BSS",
+      "severity": "high",
+      "category": "encryption",
+      "wireless": true,
+      "file": "evaluation/configs/v1-default.conf",
+      "line": 17,
+      "evidence": "(missing)",
+      "fix": "Use WPA3-SAE (or WPA2/WPA3 transition); use OWE for open guest access."
+    },
+    {
+      "id": "WL-ISO-01:wlan0_guest:ap_isolate",
+      "rule": "WL-ISO-01",
+      "title": "Guest BSS without client isolation",
+      "severity": "medium",
+      "category": "isolation",
+      "wireless": true,
+      "file": "evaluation/configs/v1-default.conf",
+      "line": 19,
+      "evidence": "ap_isolate=0",
+      "fix": "Set ap_isolate=1 on the guest BSS."
+    },
+    {
+      "id": "WL-ISO-02:wlan0_guest:bridge",
+      "rule": "WL-ISO-02",
+      "title": "Guest BSS bridged into the LAN bridge",
+      "severity": "high",
+      "category": "isolation",
+      "wireless": true,
+      "file": "evaluation/configs/v1-default.conf",
+      "line": 20,
+      "evidence": "bridge=br-lan",
+      "fix": "Put the guest BSS on its own bridge/VLAN with firewall rules."
+    },
+    {
+      "id": "WL-CELL-01:cellular:ki/opc",
+      "rule": "WL-CELL-01",
+      "title": "SIM long-term keys (Ki/OPc) stored on the device",
+      "severity": "critical",
+      "category": "cellular",
+      "wireless": true,
+      "file": "testbed/v1/data/settings.json",
+      "line": 24,
+      "evidence": "ki/opc=***",
+      "fix": "Remove Ki/OPc; they belong only in the USIM and the operator HSS/UDM."
+    },
+    {
+      "id": "WL-CELL-02:cellular:SMS control keyed only by simPin",
+      "rule": "WL-CELL-02",
+      "title": "SMS remote control without sender allowlist",
+      "severity": "high",
+      "category": "cellular",
+      "wireless": true,
+      "file": "testbed/v1/data/settings.json",
+      "line": 22,
+      "evidence": "SMS control keyed only by simPin",
+      "fix": "Disable SMS control or require an allowlist plus a 16+ character secret."
+    },
+    {
+      "id": "WL-CELL-03:cellular:apnPassword",
+      "rule": "WL-CELL-03",
+      "title": "Plaintext APN password in configuration",
+      "severity": "medium",
+      "category": "cellular",
+      "wireless": true,
+      "file": "testbed/v1/data/settings.json",
+      "line": 21,
+      "evidence": "apnPassword=***",
+      "fix": "Store APN credentials encrypted or in a protected secret store."
+    }
+  ]
+}

@@ -1,0 +1,427 @@
+{
+  "$schema": "https://docs.oasis-open.org/sarif/sarif/v2.1.0/os/schemas/sarif-schema-2.1.0.json",
+  "runs": [
+    {
+      "automationDetails": {
+        "id": "127d9e4e-a0d5-41ac-823e-e3115d9a1d06"
+      },
+      "properties": {
+        "codexSecuritySchemaVersion": "1.0",
+        "codexSecurityTargetKind": "directory_snapshot"
+      },
+      "results": [
+        {
+          "level": "error",
+          "locations": [
+            {
+              "message": {
+                "text": "sink"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lib/hostapd.js"
+                },
+                "region": {
+                  "endLine": 29,
+                  "startLine": 29
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Static WPS AP PIN configured\n\nStatic WPS AP PIN configured. Generated setting: ap_pin=12345670.\n\nSeverity: high\n\nCategory: Wireless authentication\n\nWeaknesses: CWE-1392\n\nRemediation:\nRemove ap_pin; never ship a default PIN."
+          },
+          "partialFingerprints": {
+            "codexSecurity/v1": "codex-security/v1:sha256:b4d73813ce10dbb70b668e525dc302ffb0b29d78a02437a3aaad183642a2865f"
+          },
+          "properties": {
+            "category": "wireless-authentication",
+            "confidence": "high",
+            "findingId": "csf_5d046fb59f263a6c6f415868",
+            "occurrenceId": "occ_0279b6d63bb9484ba519bdd2",
+            "severity": "high"
+          },
+          "ruleId": "import.json",
+          "ruleIndex": 0
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "message": {
+                "text": "sink"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lib/hostapd.js"
+                },
+                "region": {
+                  "endLine": 6,
+                  "startLine": 6
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "TKIP pairwise cipher allowed\n\nTKIP pairwise cipher allowed. Generated setting: wpa_pairwise=TKIP.\n\nSeverity: high\n\nCategory: Wireless encryption\n\nWeaknesses: CWE-327\n\nRemediation:\nSet rsn_pairwise=CCMP and remove wpa_pairwise=TKIP."
+          },
+          "partialFingerprints": {
+            "codexSecurity/v1": "codex-security/v1:sha256:3cac575ebf2d6da21221a5b0dc20d7c955b50b96b85c8a79141c99fdc6206cc1"
+          },
+          "properties": {
+            "category": "wireless-encryption",
+            "confidence": "high",
+            "findingId": "csf_ad83372462527d22da85fcf6",
+            "occurrenceId": "occ_47cb30c815a44c04f265e035",
+            "severity": "high"
+          },
+          "ruleId": "import.json",
+          "ruleIndex": 0
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "message": {
+                "text": "sink"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "data/settings.json"
+                },
+                "region": {
+                  "endLine": 22,
+                  "startLine": 22
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "SMS remote control without sender allowlist\n\nSMS remote control without sender allowlist. Generated setting: SMS control keyed only by simPin.\n\nSeverity: high\n\nCategory: Wireless cellular\n\nWeaknesses: CWE-312\n\nRemediation:\nDisable SMS control or require an allowlist plus a 16+ character secret."
+          },
+          "partialFingerprints": {
+            "codexSecurity/v1": "codex-security/v1:sha256:33daeed7a23604f20973a8b865287963c5fd646aeec61f69b65c21be5ab8769c"
+          },
+          "properties": {
+            "category": "wireless-cellular",
+            "confidence": "high",
+            "findingId": "csf_e5b072d75ea2a984e3beb80f",
+            "occurrenceId": "occ_50eb21f327eb67ff2a6d96aa",
+            "severity": "high"
+          },
+          "ruleId": "import.json",
+          "ruleIndex": 0
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "message": {
+                "text": "sink"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lib/hostapd.js"
+                },
+                "region": {
+                  "endLine": 40,
+                  "startLine": 40
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Guest BSS bridged into the LAN bridge\n\nGuest BSS bridged into the LAN bridge. Generated setting: bridge=br-lan.\n\nSeverity: high\n\nCategory: Wireless isolation\n\nWeaknesses: CWE-923\n\nRemediation:\nPut the guest BSS on its own bridge/VLAN with firewall rules."
+          },
+          "partialFingerprints": {
+            "codexSecurity/v1": "codex-security/v1:sha256:764c1cf23095be1b1bad3fcdbe0d305450ce3e5fbeee1b87be4d4870be0130d2"
+          },
+          "properties": {
+            "category": "wireless-isolation",
+            "confidence": "high",
+            "findingId": "csf_1f8543937905105f18aec6cd",
+            "occurrenceId": "occ_801ca6786f57a0b0ec11d9b1",
+            "severity": "high"
+          },
+          "ruleId": "import.json",
+          "ruleIndex": 0
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "message": {
+                "text": "sink"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "data/settings.json"
+                },
+                "region": {
+                  "endLine": 24,
+                  "startLine": 24
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "SIM long-term keys (Ki/OPc) stored on the device\n\nSIM long-term keys (Ki/OPc) stored on the device. Generated setting: ki/opc=***.\n\nSeverity: critical\n\nCategory: Wireless cellular\n\nWeaknesses: CWE-312\n\nRemediation:\nRemove Ki/OPc; they belong only in the USIM and the operator HSS/UDM."
+          },
+          "partialFingerprints": {
+            "codexSecurity/v1": "codex-security/v1:sha256:fb6798f75f81c4253cce98982f2611d294bcf1f33e784078ee653630f5ea6f03"
+          },
+          "properties": {
+            "category": "wireless-cellular",
+            "confidence": "high",
+            "findingId": "csf_412258927f94ecafef8bb9d7",
+            "occurrenceId": "occ_9036541ea2dcc295c98bb50f",
+            "severity": "critical"
+          },
+          "ruleId": "import.json",
+          "ruleIndex": 0
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "message": {
+                "text": "sink"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "data/settings.json"
+                },
+                "region": {
+                  "endLine": 6,
+                  "startLine": 6
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Short pre-shared key (< 12 characters)\n\nShort pre-shared key (< 12 characters). Generated setting: wpa_passphrase=***.\n\nSeverity: medium\n\nCategory: Wireless authentication\n\nWeaknesses: CWE-1392\n\nRemediation:\nUse a random passphrase of at least 12 characters."
+          },
+          "partialFingerprints": {
+            "codexSecurity/v1": "codex-security/v1:sha256:40b8557c8c6700ebbc744ae2a07edf0d042f37e59cf8cdb9e7d48dc836c649eb"
+          },
+          "properties": {
+            "category": "wireless-authentication",
+            "confidence": "high",
+            "findingId": "csf_80ea22e034db629246ed86be",
+            "occurrenceId": "occ_ab40af7bfed65709a5a31ddf",
+            "severity": "medium"
+          },
+          "ruleId": "import.json",
+          "ruleIndex": 0
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "message": {
+                "text": "sink"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lib/hostapd.js"
+                },
+                "region": {
+                  "endLine": 27,
+                  "startLine": 27
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "WPS enabled\n\nWPS enabled. Generated setting: wps_state=2.\n\nSeverity: high\n\nCategory: Wireless authentication\n\nWeaknesses: CWE-1392\n\nRemediation:\nSet wps_state=0."
+          },
+          "partialFingerprints": {
+            "codexSecurity/v1": "codex-security/v1:sha256:5ed99826a8e72e2fd92123fb226713a8db84a942ee6dedd97ca10b8875e06875"
+          },
+          "properties": {
+            "category": "wireless-authentication",
+            "confidence": "high",
+            "findingId": "csf_a65e7a866f2fae251a085686",
+            "occurrenceId": "occ_bc4b46859772dff885204146",
+            "severity": "high"
+          },
+          "ruleId": "import.json",
+          "ruleIndex": 0
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "message": {
+                "text": "sink"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lib/hostapd.js"
+                },
+                "region": {
+                  "endLine": 41,
+                  "startLine": 41
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Open (unencrypted) BSS\n\nOpen (unencrypted) BSS. Generated setting: (missing).\n\nSeverity: high\n\nCategory: Wireless encryption\n\nWeaknesses: CWE-327\n\nRemediation:\nUse WPA3-SAE (or WPA2/WPA3 transition); use OWE for open guest access."
+          },
+          "partialFingerprints": {
+            "codexSecurity/v1": "codex-security/v1:sha256:07607e522cb15d873816758017eac37382e441151bb09514840fbdf18106df3e"
+          },
+          "properties": {
+            "category": "wireless-encryption",
+            "confidence": "high",
+            "findingId": "csf_5ee5aba5d635949b2cfdd75e",
+            "occurrenceId": "occ_defc7b0259af129c0e801038",
+            "severity": "high"
+          },
+          "ruleId": "import.json",
+          "ruleIndex": 0
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "message": {
+                "text": "sink"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lib/hostapd.js"
+                },
+                "region": {
+                  "endLine": 26,
+                  "startLine": 26
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Protected Management Frames (802.11w) disabled\n\nProtected Management Frames (802.11w) disabled. Generated setting: ieee80211w=0.\n\nSeverity: medium\n\nCategory: Wireless encryption\n\nWeaknesses: CWE-327\n\nRemediation:\nSet ieee80211w=1 for WPA2, ieee80211w=2 for WPA3-SAE."
+          },
+          "partialFingerprints": {
+            "codexSecurity/v1": "codex-security/v1:sha256:2a452ba7c5efea9cdd51ce12abe2bc7a53294d56375dfe6143e9a7c71ea52142"
+          },
+          "properties": {
+            "category": "wireless-encryption",
+            "confidence": "high",
+            "findingId": "csf_0da4857f86bda1ee740a02dc",
+            "occurrenceId": "occ_e159091a3e5ecbd6c06e78b9",
+            "severity": "medium"
+          },
+          "ruleId": "import.json",
+          "ruleIndex": 0
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "message": {
+                "text": "sink"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "data/settings.json"
+                },
+                "region": {
+                  "endLine": 21,
+                  "startLine": 21
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Plaintext APN password in configuration\n\nPlaintext APN password in configuration. Generated setting: apnPassword=***.\n\nSeverity: medium\n\nCategory: Wireless cellular\n\nWeaknesses: CWE-312\n\nRemediation:\nStore APN credentials encrypted or in a protected secret store."
+          },
+          "partialFingerprints": {
+            "codexSecurity/v1": "codex-security/v1:sha256:7fe484b576b79dc8a26ffb156f0365cbccf44cf15b5f1a4560c218b8d66bcf8e"
+          },
+          "properties": {
+            "category": "wireless-cellular",
+            "confidence": "high",
+            "findingId": "csf_53ba328cc20cdc957c30e219",
+            "occurrenceId": "occ_f3a842143d520b2b7dab7b50",
+            "severity": "medium"
+          },
+          "ruleId": "import.json",
+          "ruleIndex": 0
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "message": {
+                "text": "sink"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lib/hostapd.js"
+                },
+                "region": {
+                  "endLine": 39,
+                  "startLine": 39
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Guest BSS without client isolation\n\nGuest BSS without client isolation. Generated setting: ap_isolate=0.\n\nSeverity: medium\n\nCategory: Wireless isolation\n\nWeaknesses: CWE-923\n\nRemediation:\nSet ap_isolate=1 on the guest BSS."
+          },
+          "partialFingerprints": {
+            "codexSecurity/v1": "codex-security/v1:sha256:33ad16e1f86bea9d5001a29aff86ed3ec2ae8eec451b93392b8045efe5978934"
+          },
+          "properties": {
+            "category": "wireless-isolation",
+            "confidence": "high",
+            "findingId": "csf_8cfdf52e5124ae6bda19ee87",
+            "occurrenceId": "occ_f9235a634126c8a51baa3c31",
+            "severity": "medium"
+          },
+          "ruleId": "import.json",
+          "ruleIndex": 0
+        }
+      ],
+      "tool": {
+        "driver": {
+          "name": "Codex Security",
+          "rules": [
+            {
+              "fullDescription": {
+                "text": "Import: Json. Categories: Wireless authentication, Wireless cellular, Wireless encryption, Wireless isolation. Weaknesses: CWE-1392, CWE-312, CWE-327, CWE-923."
+              },
+              "help": {
+                "markdown": "Import: Json. Categories: Wireless authentication, Wireless cellular, Wireless encryption, Wireless isolation. Weaknesses: CWE-1392, CWE-312, CWE-327, CWE-923.\n\n## Remediation\n\nDisable SMS control or require an allowlist plus a 16+ character secret.\n\nPut the guest BSS on its own bridge/VLAN with firewall rules.\n\nRemove Ki/OPc; they belong only in the USIM and the operator HSS/UDM.\n\nRemove ap_pin; never ship a default PIN.\n\nSet ap_isolate=1 on the guest BSS.\n\nSet ieee80211w=1 for WPA2, ieee80211w=2 for WPA3-SAE.\n\nSet rsn_pairwise=CCMP and remove wpa_pairwise=TKIP.\n\nSet wps_state=0.\n\nStore APN credentials encrypted or in a protected secret store.\n\nUse WPA3-SAE (or WPA2/WPA3 transition); use OWE for open guest access.\n\nUse a random passphrase of at least 12 characters.",
+                "text": "Import: Json. Categories: Wireless authentication, Wireless cellular, Wireless encryption, Wireless isolation. Weaknesses: CWE-1392, CWE-312, CWE-327, CWE-923.\n\nRemediation:\n\nDisable SMS control or require an allowlist plus a 16+ character secret.\n\nPut the guest BSS on its own bridge/VLAN with firewall rules.\n\nRemove Ki/OPc; they belong only in the USIM and the operator HSS/UDM.\n\nRemove ap_pin; never ship a default PIN.\n\nSet ap_isolate=1 on the guest BSS.\n\nSet ieee80211w=1 for WPA2, ieee80211w=2 for WPA3-SAE.\n\nSet rsn_pairwise=CCMP and remove wpa_pairwise=TKIP.\n\nSet wps_state=0.\n\nStore APN credentials encrypted or in a protected secret store.\n\nUse WPA3-SAE (or WPA2/WPA3 transition); use OWE for open guest access.\n\nUse a random passphrase of at least 12 characters."
+              },
+              "id": "import.json",
+              "name": "Import: Json",
+              "properties": {
+                "security-severity": "9.5",
+                "tags": [
+                  "external/cwe/cwe-1392",
+                  "external/cwe/cwe-312",
+                  "external/cwe/cwe-327",
+                  "external/cwe/cwe-923",
+                  "security",
+                  "wireless-authentication",
+                  "wireless-cellular",
+                  "wireless-encryption",
+                  "wireless-isolation"
+                ]
+              },
+              "shortDescription": {
+                "text": "Import: Json"
+              }
+            }
+          ],
+          "version": "0.1.95"
+        }
+      }
+    }
+  ],
+  "version": "2.1.0"
+}

@@ -1,0 +1,151 @@
+{
+  "summary": {
+    "before": 11,
+    "after": 0,
+    "persistent": 0,
+    "resolved": 11,
+    "introduced": 0,
+    "beforeBySeverity": {
+      "critical": 1,
+      "high": 6,
+      "medium": 4
+    },
+    "afterBySeverity": {}
+  },
+  "persistent": [],
+  "resolved": [
+    {
+      "id": "wlint.wl-enc-03|lib/hostapd.js|wl-enc-03-primary-wpa_pairwise",
+      "title": "TKIP pairwise cipher allowed",
+      "severity": "high",
+      "category": "wireless-encryption",
+      "cwe": [
+        "CWE-327"
+      ],
+      "file": "lib/hostapd.js",
+      "line": 6,
+      "source": "wlint"
+    },
+    {
+      "id": "wlint.wl-pmf-01|lib/hostapd.js|wl-pmf-01-primary-ieee80211w",
+      "title": "Protected Management Frames (802.11w) disabled",
+      "severity": "medium",
+      "category": "wireless-encryption",
+      "cwe": [
+        "CWE-327"
+      ],
+      "file": "lib/hostapd.js",
+      "line": 26,
+      "source": "wlint"
+    },
+    {
+      "id": "wlint.wl-psk-02|data/settings.json|wl-psk-02-primary-wpa_passphrase",
+      "title": "Short pre-shared key (< 12 characters)",
+      "severity": "medium",
+      "category": "wireless-authentication",
+      "cwe": [
+        "CWE-1392"
+      ],
+      "file": "data/settings.json",
+      "line": 6,
+      "source": "wlint"
+    },
+    {
+      "id": "wlint.wl-wps-01|lib/hostapd.js|wl-wps-01-primary-wps_state",
+      "title": "WPS enabled",
+      "severity": "high",
+      "category": "wireless-authentication",
+      "cwe": [
+        "CWE-1392"
+      ],
+      "file": "lib/hostapd.js",
+      "line": 27,
+      "source": "wlint"
+    },
+    {
+      "id": "wlint.wl-wps-02|lib/hostapd.js|wl-wps-02-primary-ap_pin",
+      "title": "Static WPS AP PIN configured",
+      "severity": "high",
+      "category": "wireless-authentication",
+      "cwe": [
+        "CWE-1392"
+      ],
+      "file": "lib/hostapd.js",
+      "line": 29,
+      "source": "wlint"
+    },
+    {
+      "id": "wlint.wl-enc-01|lib/hostapd.js|wl-enc-01-wlan0_guest-missing",
+      "title": "Open (unencrypted) BSS",
+      "severity": "high",
+      "category": "wireless-encryption",
+      "cwe": [
+        "CWE-327"
+      ],
+      "file": "lib/hostapd.js",
+      "line": 41,
+      "source": "wlint"
+    },
+    {
+      "id": "wlint.wl-iso-01|lib/hostapd.js|wl-iso-01-wlan0_guest-ap_isolate",
+      "title": "Guest BSS without client isolation",
+      "severity": "medium",
+      "category": "wireless-isolation",
+      "cwe": [
+        "CWE-923"
+      ],
+      "file": "lib/hostapd.js",
+      "line": 39,
+      "source": "wlint"
+    },
+    {
+      "id": "wlint.wl-iso-02|lib/hostapd.js|wl-iso-02-wlan0_guest-bridge",
+      "title": "Guest BSS bridged into the LAN bridge",
+      "severity": "high",
+      "category": "wireless-isolation",
+      "cwe": [
+        "CWE-923"
+      ],
+      "file": "lib/hostapd.js",
+      "line": 40,
+      "source": "wlint"
+    },
+    {
+      "id": "wlint.wl-cell-01|data/settings.json|wl-cell-01-cellular-ki/opc",
+      "title": "SIM long-term keys (Ki/OPc) stored on the device",
+      "severity": "critical",
+      "category": "wireless-cellular",
+      "cwe": [
+        "CWE-312"
+      ],
+      "file": "data/settings.json",
+      "line": 24,
+      "source": "wlint"
+    },
+    {
+      "id": "wlint.wl-cell-02|data/settings.json|wl-cell-02-cellular-sms-control-keyed-only-by-simpin",
+      "title": "SMS remote control without sender allowlist",
+      "severity": "high",
+      "category": "wireless-cellular",
+      "cwe": [
+        "CWE-312"
+      ],
+      "file": "data/settings.json",
+      "line": 22,
+      "source": "wlint"
+    },
+    {
+      "id": "wlint.wl-cell-03|data/settings.json|wl-cell-03-cellular-apnpassword",
+      "title": "Plaintext APN password in configuration",
+      "severity": "medium",
+      "category": "wireless-cellular",
+      "cwe": [
+        "CWE-312"
+      ],
+      "file": "data/settings.json",
+      "line": 21,
+      "source": "wlint"
+    }
+  ],
+  "introduced": []
+}

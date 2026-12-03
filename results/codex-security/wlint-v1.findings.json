@@ -1,0 +1,766 @@
+{
+  "documentType": "codex-security.findings",
+  "schemaVersion": "1.0",
+  "scanId": "95a3d44f-d57a-4a74-a505-f8418a67232d",
+  "findings": [
+    {
+      "findingId": "csf_e511c0188503f3739e9308dd",
+      "occurrenceId": "occ_64809be78f2dcbff7d68af34",
+      "title": "TKIP pairwise cipher allowed",
+      "summary": "TKIP pairwise cipher allowed. Generated setting: wpa_pairwise=TKIP.",
+      "ruleId": "wlint.wl-enc-03",
+      "severity": {
+        "level": "high"
+      },
+      "confidence": {
+        "level": "high",
+        "rationale": "Deterministic rule over the generated configuration."
+      },
+      "taxonomy": {
+        "category": "wireless-encryption",
+        "cwe": [
+          "CWE-327"
+        ]
+      },
+      "identity": {
+        "anchor": "wl-enc-03-primary-wpa_pairwise"
+      },
+      "fingerprints": {
+        "algorithm": "codex-security/v1",
+        "primary": "codex-security/v1:sha256:e511c0188503f3739e9308dd4f8c8c677c6875447b72aabaa3d2a5fe1fd8b531"
+      },
+      "locations": [
+        {
+          "path": "lib/hostapd.js",
+          "startLine": 6,
+          "endLine": 6,
+          "role": "sink"
+        }
+      ],
+      "codeEvidence": [
+        {
+          "id": "wlint-wl-enc-03",
+          "label": "Setting that produces the weakness",
+          "role": "sink",
+          "path": "lib/hostapd.js",
+          "startLine": 6,
+          "code": "'wpa2-tkip': ['wpa=2', 'wpa_key_mgmt=WPA-PSK', 'wpa_pairwise=TKIP', 'wpa_passphrase={passphrase}'],",
+          "explanation": "Generated configuration contains wpa_pairwise=TKIP (v1-default.conf:14)."
+        }
+      ],
+      "rootCause": {
+        "summary": "TKIP pairwise cipher allowed",
+        "evidenceRefs": [
+          "wlint-wl-enc-03"
+        ]
+      },
+      "remediation": "Set rsn_pairwise=CCMP and remove wpa_pairwise=TKIP.",
+      "provenance": {
+        "source": "wlint"
+      },
+      "validation": {
+        "method": "static-rule",
+        "status": "not_validated",
+        "summary": "Rule match; not exploited."
+      },
+      "extensions": {
+        "wlint": {
+          "rule": "WL-ENC-03",
+          "bss": "primary",
+          "configFile": "v1-default.conf",
+          "configLine": 14
+        }
+      }
+    },
+    {
+      "findingId": "csf_01759cc940277c4cf8531561",
+      "occurrenceId": "occ_4c4a214804ad22a229f130fa",
+      "title": "Protected Management Frames (802.11w) disabled",
+      "summary": "Protected Management Frames (802.11w) disabled. Generated setting: ieee80211w=0.",
+      "ruleId": "wlint.wl-pmf-01",
+      "severity": {
+        "level": "medium"
+      },
+      "confidence": {
+        "level": "high",
+        "rationale": "Deterministic rule over the generated configuration."
+      },
+      "taxonomy": {
+        "category": "wireless-encryption",
+        "cwe": [
+          "CWE-327"
+        ]
+      },
+      "identity": {
+        "anchor": "wl-pmf-01-primary-ieee80211w"
+      },
+      "fingerprints": {
+        "algorithm": "codex-security/v1",
+        "primary": "codex-security/v1:sha256:01759cc940277c4cf85315616a5908bc912e16699b0a24fe204987c1e2bd29ab"
+      },
+      "locations": [
+        {
+          "path": "lib/hostapd.js",
+          "startLine": 26,
+          "endLine": 26,
+          "role": "sink"
+        }
+      ],
+      "codeEvidence": [
+        {
+          "id": "wlint-wl-pmf-01",
+          "label": "Setting that produces the weakness",
+          "role": "sink",
+          "path": "lib/hostapd.js",
+          "startLine": 26,
+          "code": "'ieee80211w=0',",
+          "explanation": "Generated configuration contains ieee80211w=0 (v1-default.conf:7)."
+        }
+      ],
+      "rootCause": {
+        "summary": "Protected Management Frames (802.11w) disabled",
+        "evidenceRefs": [
+          "wlint-wl-pmf-01"
+        ]
+      },
+      "remediation": "Set ieee80211w=1 for WPA2, ieee80211w=2 for WPA3-SAE.",
+      "provenance": {
+        "source": "wlint"
+      },
+      "validation": {
+        "method": "static-rule",
+        "status": "not_validated",
+        "summary": "Rule match; not exploited."
+      },
+      "extensions": {
+        "wlint": {
+          "rule": "WL-PMF-01",
+          "bss": "primary",
+          "configFile": "v1-default.conf",
+          "configLine": 7
+        }
+      }
+    },
+    {
+      "findingId": "csf_9548d5e5103453322eb71374",
+      "occurrenceId": "occ_0f12f8a602f89fe225e547f4",
+      "title": "Short pre-shared key (< 12 characters)",
+      "summary": "Short pre-shared key (< 12 characters). Generated setting: wpa_passphrase=***.",
+      "ruleId": "wlint.wl-psk-02",
+      "severity": {
+        "level": "medium"
+      },
+      "confidence": {
+        "level": "high",
+        "rationale": "Deterministic rule over the generated configuration."
+      },
+      "taxonomy": {
+        "category": "wireless-authentication",
+        "cwe": [
+          "CWE-1392"
+        ]
+      },
+      "identity": {
+        "anchor": "wl-psk-02-primary-wpa_passphrase"
+      },
+      "fingerprints": {
+        "algorithm": "codex-security/v1",
+        "primary": "codex-security/v1:sha256:9548d5e5103453322eb71374d527db6d3b128fd8c3f4a43733592c807d40efa5"
+      },
+      "locations": [
+        {
+          "path": "data/settings.json",
+          "startLine": 6,
+          "endLine": 6,
+          "role": "sink"
+        }
+      ],
+      "codeEvidence": [
+        {
+          "id": "wlint-wl-psk-02",
+          "label": "Setting that produces the weakness",
+          "role": "sink",
+          "path": "data/settings.json",
+          "startLine": 6,
+          "code": "\"passphrase\": \"lab12345\",",
+          "explanation": "Generated configuration contains wpa_passphrase=*** (v1-default.conf:15)."
+        }
+      ],
+      "rootCause": {
+        "summary": "Short pre-shared key (< 12 characters)",
+        "evidenceRefs": [
+          "wlint-wl-psk-02"
+        ]
+      },
+      "remediation": "Use a random passphrase of at least 12 characters.",
+      "provenance": {
+        "source": "wlint"
+      },
+      "validation": {
+        "method": "static-rule",
+        "status": "not_validated",
+        "summary": "Rule match; not exploited."
+      },
+      "extensions": {
+        "wlint": {
+          "rule": "WL-PSK-02",
+          "bss": "primary",
+          "configFile": "v1-default.conf",
+          "configLine": 15
+        }
+      }
+    },
+    {
+      "findingId": "csf_7fcb8d6c2f3812f8feb7458c",
+      "occurrenceId": "occ_a7f26182294e44b5a9ca5e72",
+      "title": "WPS enabled",
+      "summary": "WPS enabled. Generated setting: wps_state=2.",
+      "ruleId": "wlint.wl-wps-01",
+      "severity": {
+        "level": "high"
+      },
+      "confidence": {
+        "level": "high",
+        "rationale": "Deterministic rule over the generated configuration."
+      },
+      "taxonomy": {
+        "category": "wireless-authentication",
+        "cwe": [
+          "CWE-1392"
+        ]
+      },
+      "identity": {
+        "anchor": "wl-wps-01-primary-wps_state"
+      },
+      "fingerprints": {
+        "algorithm": "codex-security/v1",
+        "primary": "codex-security/v1:sha256:7fcb8d6c2f3812f8feb7458c47cd5c42edc5e82426086e6cef9ec3a487096e68"
+      },
+      "locations": [
+        {
+          "path": "lib/hostapd.js",
+          "startLine": 27,
+          "endLine": 27,
+          "role": "sink"
+        }
+      ],
+      "codeEvidence": [
+        {
+          "id": "wlint-wl-wps-01",
+          "label": "Setting that produces the weakness",
+          "role": "sink",
+          "path": "lib/hostapd.js",
+          "startLine": 27,
+          "code": "'wps_state=2',",
+          "explanation": "Generated configuration contains wps_state=2 (v1-default.conf:8)."
+        }
+      ],
+      "rootCause": {
+        "summary": "WPS enabled",
+        "evidenceRefs": [
+          "wlint-wl-wps-01"
+        ]
+      },
+      "remediation": "Set wps_state=0.",
+      "provenance": {
+        "source": "wlint"
+      },
+      "validation": {
+        "method": "static-rule",
+        "status": "not_validated",
+        "summary": "Rule match; not exploited."
+      },
+      "extensions": {
+        "wlint": {
+          "rule": "WL-WPS-01",
+          "bss": "primary",
+          "configFile": "v1-default.conf",
+          "configLine": 8
+        }
+      }
+    },
+    {
+      "findingId": "csf_5bfb6ab8b2e7475b913f29cc",
+      "occurrenceId": "occ_fd2ae61024215a0a41cac006",
+      "title": "Static WPS AP PIN configured",
+      "summary": "Static WPS AP PIN configured. Generated setting: ap_pin=12345670.",
+      "ruleId": "wlint.wl-wps-02",
+      "severity": {
+        "level": "high"
+      },
+      "confidence": {
+        "level": "high",
+        "rationale": "Deterministic rule over the generated configuration."
+      },
+      "taxonomy": {
+        "category": "wireless-authentication",
+        "cwe": [
+          "CWE-1392"
+        ]
+      },
+      "identity": {
+        "anchor": "wl-wps-02-primary-ap_pin"
+      },
+      "fingerprints": {
+        "algorithm": "codex-security/v1",
+        "primary": "codex-security/v1:sha256:5bfb6ab8b2e7475b913f29cc8235e9b6fac00a7b5bf7ee860bb8adc84f9709c7"
+      },
+      "locations": [
+        {
+          "path": "lib/hostapd.js",
+          "startLine": 29,
+          "endLine": 29,
+          "role": "sink"
+        }
+      ],
+      "codeEvidence": [
+        {
+          "id": "wlint-wl-wps-02",
+          "label": "Setting that produces the weakness",
+          "role": "sink",
+          "path": "lib/hostapd.js",
+          "startLine": 29,
+          "code": "`ap_pin=${wifi.wpsPin || '12345670'}`,",
+          "explanation": "Generated configuration contains ap_pin=12345670 (v1-default.conf:10)."
+        }
+      ],
+      "rootCause": {
+        "summary": "Static WPS AP PIN configured",
+        "evidenceRefs": [
+          "wlint-wl-wps-02"
+        ]
+      },
+      "remediation": "Remove ap_pin; never ship a default PIN.",
+      "provenance": {
+        "source": "wlint"
+      },
+      "validation": {
+        "method": "static-rule",
+        "status": "not_validated",
+        "summary": "Rule match; not exploited."
+      },
+      "extensions": {
+        "wlint": {
+          "rule": "WL-WPS-02",
+          "bss": "primary",
+          "configFile": "v1-default.conf",
+          "configLine": 10
+        }
+      }
+    },
+    {
+      "findingId": "csf_e331141437b43a96f3a51497",
+      "occurrenceId": "occ_c78c1bedb7774abce9245a59",
+      "title": "Open (unencrypted) BSS",
+      "summary": "Open (unencrypted) BSS. Generated setting: (missing).",
+      "ruleId": "wlint.wl-enc-01",
+      "severity": {
+        "level": "high"
+      },
+      "confidence": {
+        "level": "high",
+        "rationale": "Deterministic rule over the generated configuration."
+      },
+      "taxonomy": {
+        "category": "wireless-encryption",
+        "cwe": [
+          "CWE-327"
+        ]
+      },
+      "identity": {
+        "anchor": "wl-enc-01-wlan0_guest-missing"
+      },
+      "fingerprints": {
+        "algorithm": "codex-security/v1",
+        "primary": "codex-security/v1:sha256:e331141437b43a96f3a51497093c34e85ab89eaef874aa60269d1f62ab7f121b"
+      },
+      "locations": [
+        {
+          "path": "lib/hostapd.js",
+          "startLine": 41,
+          "endLine": 41,
+          "role": "sink"
+        }
+      ],
+      "codeEvidence": [
+        {
+          "id": "wlint-wl-enc-01",
+          "label": "Setting that produces the weakness",
+          "role": "sink",
+          "path": "lib/hostapd.js",
+          "startLine": 41,
+          "code": "...SECURITY_MODES[wifi.guest.security || 'open'].map(line => line.replace('{passphrase}', wifi.guest.passphrase || ''))",
+          "explanation": "Generated configuration contains (missing) (v1-default.conf:17)."
+        }
+      ],
+      "rootCause": {
+        "summary": "Open (unencrypted) BSS",
+        "evidenceRefs": [
+          "wlint-wl-enc-01"
+        ]
+      },
+      "remediation": "Use WPA3-SAE (or WPA2/WPA3 transition); use OWE for open guest access.",
+      "provenance": {
+        "source": "wlint"
+      },
+      "validation": {
+        "method": "static-rule",
+        "status": "not_validated",
+        "summary": "Rule match; not exploited."
+      },
+      "extensions": {
+        "wlint": {
+          "rule": "WL-ENC-01",
+          "bss": "wlan0_guest",
+          "configFile": "v1-default.conf",
+          "configLine": 17
+        }
+      }
+    },
+    {
+      "findingId": "csf_6f7bf51363a3517e121b56fe",
+      "occurrenceId": "occ_9efc41ab7545f702762045d7",
+      "title": "Guest BSS without client isolation",
+      "summary": "Guest BSS without client isolation. Generated setting: ap_isolate=0.",
+      "ruleId": "wlint.wl-iso-01",
+      "severity": {
+        "level": "medium"
+      },
+      "confidence": {
+        "level": "high",
+        "rationale": "Deterministic rule over the generated configuration."
+      },
+      "taxonomy": {
+        "category": "wireless-isolation",
+        "cwe": [
+          "CWE-923"
+        ]
+      },
+      "identity": {
+        "anchor": "wl-iso-01-wlan0_guest-ap_isolate"
+      },
+      "fingerprints": {
+        "algorithm": "codex-security/v1",
+        "primary": "codex-security/v1:sha256:6f7bf51363a3517e121b56fe246a30133f7bc6940494ab1291a78056fafc89b9"
+      },
+      "locations": [
+        {
+          "path": "lib/hostapd.js",
+          "startLine": 39,
+          "endLine": 39,
+          "role": "sink"
+        }
+      ],
+      "codeEvidence": [
+        {
+          "id": "wlint-wl-iso-01",
+          "label": "Setting that produces the weakness",
+          "role": "sink",
+          "path": "lib/hostapd.js",
+          "startLine": 39,
+          "code": "`ap_isolate=${wifi.guest.isolate ? 1 : 0}`,",
+          "explanation": "Generated configuration contains ap_isolate=0 (v1-default.conf:19)."
+        }
+      ],
+      "rootCause": {
+        "summary": "Guest BSS without client isolation",
+        "evidenceRefs": [
+          "wlint-wl-iso-01"
+        ]
+      },
+      "remediation": "Set ap_isolate=1 on the guest BSS.",
+      "provenance": {
+        "source": "wlint"
+      },
+      "validation": {
+        "method": "static-rule",
+        "status": "not_validated",
+        "summary": "Rule match; not exploited."
+      },
+      "extensions": {
+        "wlint": {
+          "rule": "WL-ISO-01",
+          "bss": "wlan0_guest",
+          "configFile": "v1-default.conf",
+          "configLine": 19
+        }
+      }
+    },
+    {
+      "findingId": "csf_5bb69ff9c40be391e9bd13a8",
+      "occurrenceId": "occ_bba627e28774cf1c6469918e",
+      "title": "Guest BSS bridged into the LAN bridge",
+      "summary": "Guest BSS bridged into the LAN bridge. Generated setting: bridge=br-lan.",
+      "ruleId": "wlint.wl-iso-02",
+      "severity": {
+        "level": "high"
+      },
+      "confidence": {
+        "level": "high",
+        "rationale": "Deterministic rule over the generated configuration."
+      },
+      "taxonomy": {
+        "category": "wireless-isolation",
+        "cwe": [
+          "CWE-923"
+        ]
+      },
+      "identity": {
+        "anchor": "wl-iso-02-wlan0_guest-bridge"
+      },
+      "fingerprints": {
+        "algorithm": "codex-security/v1",
+        "primary": "codex-security/v1:sha256:5bb69ff9c40be391e9bd13a853a058ad98a59e44935bf12e694a1037f8719a67"
+      },
+      "locations": [
+        {
+          "path": "lib/hostapd.js",
+          "startLine": 40,
+          "endLine": 40,
+          "role": "sink"
+        }
+      ],
+      "codeEvidence": [
+        {
+          "id": "wlint-wl-iso-02",
+          "label": "Setting that produces the weakness",
+          "role": "sink",
+          "path": "lib/hostapd.js",
+          "startLine": 40,
+          "code": "`bridge=${wifi.guest.bridge || 'br-lan'}`,",
+          "explanation": "Generated configuration contains bridge=br-lan (v1-default.conf:20)."
+        }
+      ],
+      "rootCause": {
+        "summary": "Guest BSS bridged into the LAN bridge",
+        "evidenceRefs": [
+          "wlint-wl-iso-02"
+        ]
+      },
+      "remediation": "Put the guest BSS on its own bridge/VLAN with firewall rules.",
+      "provenance": {
+        "source": "wlint"
+      },
+      "validation": {
+        "method": "static-rule",
+        "status": "not_validated",
+        "summary": "Rule match; not exploited."
+      },
+      "extensions": {
+        "wlint": {
+          "rule": "WL-ISO-02",
+          "bss": "wlan0_guest",
+          "configFile": "v1-default.conf",
+          "configLine": 20
+        }
+      }
+    },
+    {
+      "findingId": "csf_29145166de7e93143530eb9e",
+      "occurrenceId": "occ_cba817eec6144a80b9e5375a",
+      "title": "SIM long-term keys (Ki/OPc) stored on the device",
+      "summary": "SIM long-term keys (Ki/OPc) stored on the device. Generated setting: ki/opc=***.",
+      "ruleId": "wlint.wl-cell-01",
+      "severity": {
+        "level": "critical"
+      },
+      "confidence": {
+        "level": "high",
+        "rationale": "Deterministic rule over the generated configuration."
+      },
+      "taxonomy": {
+        "category": "wireless-cellular",
+        "cwe": [
+          "CWE-312"
+        ]
+      },
+      "identity": {
+        "anchor": "wl-cell-01-cellular-ki/opc"
+      },
+      "fingerprints": {
+        "algorithm": "codex-security/v1",
+        "primary": "codex-security/v1:sha256:29145166de7e93143530eb9e769e0c022d99603e6f91df7a8642151fa739decb"
+      },
+      "locations": [
+        {
+          "path": "data/settings.json",
+          "startLine": 24,
+          "endLine": 24,
+          "role": "sink"
+        }
+      ],
+      "codeEvidence": [
+        {
+          "id": "wlint-wl-cell-01",
+          "label": "Setting that produces the weakness",
+          "role": "sink",
+          "path": "data/settings.json",
+          "startLine": 24,
+          "code": "\"ki\": \"465B5CE8B199B49FAA5F0A2EE238A6BC\",",
+          "explanation": "Generated configuration contains ki/opc=*** (settings.json:24)."
+        }
+      ],
+      "rootCause": {
+        "summary": "SIM long-term keys (Ki/OPc) stored on the device",
+        "evidenceRefs": [
+          "wlint-wl-cell-01"
+        ]
+      },
+      "remediation": "Remove Ki/OPc; they belong only in the USIM and the operator HSS/UDM.",
+      "provenance": {
+        "source": "wlint"
+      },
+      "validation": {
+        "method": "static-rule",
+        "status": "not_validated",
+        "summary": "Rule match; not exploited."
+      },
+      "extensions": {
+        "wlint": {
+          "rule": "WL-CELL-01",
+          "bss": "cellular",
+          "configFile": "settings.json",
+          "configLine": 24
+        }
+      }
+    },
+    {
+      "findingId": "csf_f7cbdef3ebcde734d9d9e63e",
+      "occurrenceId": "occ_7f566152f5914c337384c6c5",
+      "title": "SMS remote control without sender allowlist",
+      "summary": "SMS remote control without sender allowlist. Generated setting: SMS control keyed only by simPin.",
+      "ruleId": "wlint.wl-cell-02",
+      "severity": {
+        "level": "high"
+      },
+      "confidence": {
+        "level": "high",
+        "rationale": "Deterministic rule over the generated configuration."
+      },
+      "taxonomy": {
+        "category": "wireless-cellular",
+        "cwe": [
+          "CWE-312"
+        ]
+      },
+      "identity": {
+        "anchor": "wl-cell-02-cellular-sms-control-keyed-only-by-simpin"
+      },
+      "fingerprints": {
+        "algorithm": "codex-security/v1",
+        "primary": "codex-security/v1:sha256:f7cbdef3ebcde734d9d9e63e69524f930ba9fb2d51c395918fc37699316ca909"
+      },
+      "locations": [
+        {
+          "path": "data/settings.json",
+          "startLine": 22,
+          "endLine": 22,
+          "role": "sink"
+        }
+      ],
+      "codeEvidence": [
+        {
+          "id": "wlint-wl-cell-02",
+          "label": "Setting that produces the weakness",
+          "role": "sink",
+          "path": "data/settings.json",
+          "startLine": 22,
+          "code": "\"simPin\": \"1234\",",
+          "explanation": "Generated configuration contains SMS control keyed only by simPin (settings.json:22)."
+        }
+      ],
+      "rootCause": {
+        "summary": "SMS remote control without sender allowlist",
+        "evidenceRefs": [
+          "wlint-wl-cell-02"
+        ]
+      },
+      "remediation": "Disable SMS control or require an allowlist plus a 16+ character secret.",
+      "provenance": {
+        "source": "wlint"
+      },
+      "validation": {
+        "method": "static-rule",
+        "status": "not_validated",
+        "summary": "Rule match; not exploited."
+      },
+      "extensions": {
+        "wlint": {
+          "rule": "WL-CELL-02",
+          "bss": "cellular",
+          "configFile": "settings.json",
+          "configLine": 22
+        }
+      }
+    },
+    {
+      "findingId": "csf_a5f65066633125c1b8724abf",
+      "occurrenceId": "occ_dbcb55f6804471377d64d05a",
+      "title": "Plaintext APN password in configuration",
+      "summary": "Plaintext APN password in configuration. Generated setting: apnPassword=***.",
+      "ruleId": "wlint.wl-cell-03",
+      "severity": {
+        "level": "medium"
+      },
+      "confidence": {
+        "level": "high",
+        "rationale": "Deterministic rule over the generated configuration."
+      },
+      "taxonomy": {
+        "category": "wireless-cellular",
+        "cwe": [
+          "CWE-312"
+        ]
+      },
+      "identity": {
+        "anchor": "wl-cell-03-cellular-apnpassword"
+      },
+      "fingerprints": {
+        "algorithm": "codex-security/v1",
+        "primary": "codex-security/v1:sha256:a5f65066633125c1b8724abf58387c10dc7347ffb27271d4a3c6ba881deaaa00"
+      },
+      "locations": [
+        {
+          "path": "data/settings.json",
+          "startLine": 21,
+          "endLine": 21,
+          "role": "sink"
+        }
+      ],
+      "codeEvidence": [
+        {
+          "id": "wlint-wl-cell-03",
+          "label": "Setting that produces the weakness",
+          "role": "sink",
+          "path": "data/settings.json",
+          "startLine": 21,
+          "code": "\"apnPassword\": \"lab-apn-pass\",",
+          "explanation": "Generated configuration contains apnPassword=*** (settings.json:21)."
+        }
+      ],
+      "rootCause": {
+        "summary": "Plaintext APN password in configuration",
+        "evidenceRefs": [
+          "wlint-wl-cell-03"
+        ]
+      },
+      "remediation": "Store APN credentials encrypted or in a protected secret store.",
+      "provenance": {
+        "source": "wlint"
+      },
+      "validation": {
+        "method": "static-rule",
+        "status": "not_validated",
+        "summary": "Rule match; not exploited."
+      },
+      "extensions": {
+        "wlint": {
+          "rule": "WL-CELL-03",
+          "bss": "cellular",
+          "configFile": "settings.json",
+          "configLine": 21
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+[
+  {
+    "case": "v1-default",
+    "accepted": true,
+    "validationError": null
+  },
+  {
+    "case": "v1-hostile",
+    "accepted": true,
+    "validationError": null
+  },
+  {
+    "case": "v2-default",
+    "accepted": true,
+    "validationError": null
+  },
+  {
+    "case": "v2-hostile",
+    "accepted": false,
+    "validationError": "SSID must be 1-32 printable characters"
+  }
+]
